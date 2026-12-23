@@ -8,7 +8,7 @@
 defineProps({
   bg: {
     type: String,
-    default: '#0f1715',
+    default: 'linear-gradient(150deg, #17534c 0%, #0f2c28 100%)',
   },
   hoverable: {
     type: Boolean,
@@ -25,7 +25,7 @@ defineProps({
   box-sizing: border-box;
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(94, 234, 212, 0.14);
+  border: 1px solid rgba(94, 234, 212, 0.22);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 

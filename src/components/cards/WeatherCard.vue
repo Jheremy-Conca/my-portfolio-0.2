@@ -1,5 +1,5 @@
 <template>
-  <BaseCard bg="linear-gradient(135deg, #134e4a 0%, #0f1715 100%)" class="weather-card">
+  <BaseCard bg="linear-gradient(150deg, #06b6d4 0%, #155e75 100%)" class="weather-card">
     <div class="weather-content">
       <div class="main-info">
         <div class="icon">{{ weatherIcon }}</div>

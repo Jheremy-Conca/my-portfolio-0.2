@@ -4,7 +4,7 @@ const STORAGE_KEY = 'portfolio-bg-color-v2'
 
 // Paleta de fondos disponible desde el selector de color.
 export const BG_PRESETS = [
-  { id: 'noche', es: 'Noche', en: 'Night', value: '#050908' },
+  { id: 'noche', es: 'Noche', en: 'Night', value: '#071311' },
   { id: 'ciruela', es: 'Ciruela', en: 'Plum', value: '#1d0b27' },
   { id: 'abismo', es: 'Abismo', en: 'Abyss', value: '#0a1220' },
   { id: 'bosque', es: 'Bosque', en: 'Forest', value: '#0b1a14' },

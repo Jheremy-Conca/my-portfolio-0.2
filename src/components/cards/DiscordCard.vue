@@ -1,6 +1,6 @@
 <template>
   <BaseCard
-    bg="#0f1715"
+    bg="linear-gradient(150deg, #059669 0%, #064e3b 100%)"
     class="discord-card"
     :class="statusClass"
   >
@@ -54,7 +54,7 @@ onUnmounted(() => clearInterval(intervalId))
   justify-content: center;
   align-items: center;
   /* 👇 Agregamos el fondo directamente aquí */
-  background-color: #0f1715;
+  background-color: #065f46;
   border-radius: 12px; /* Opcional: para que tenga bordes redondeados bonitos */
 }
 
