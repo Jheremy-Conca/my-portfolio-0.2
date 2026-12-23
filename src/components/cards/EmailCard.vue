@@ -1,5 +1,9 @@
 <template>
-  <BaseCard bg="#0a947d" class="email-card">
+  <BaseCard
+    bg="#0a947d"
+    dark-bg="linear-gradient(135deg, #0f766e 0%, #0f1715 100%)"
+    class="email-card"
+  >
     <SocialTile
       icon="mail"
       tile-bg="linear-gradient(145deg, #ffffff 0%, #d9f5ef 100%)"

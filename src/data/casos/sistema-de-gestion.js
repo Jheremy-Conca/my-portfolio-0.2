@@ -2,6 +2,7 @@
 // Lo muestra la vista /projects/sistema-de-gestion (views/ProjectDetail.vue).
 // Las capturas usan datos de ejemplo.
 import inicio from '../../assets/projects/chemical/caso/inicio.webp'
+import inicioOscuro from '../../assets/projects/chemical/chemical.png'
 import login from '../../assets/projects/chemical/caso/login.webp'
 import lotes from '../../assets/projects/chemical/caso/lotes.webp'
 import generarEtiqueta from '../../assets/projects/chemical/caso/generar-etiqueta.webp'
@@ -24,6 +25,8 @@ export default {
   title: 'Sistema de Gestión',
   client: 'Excellence Chemical S.A.C.',
   cover: inicio,
+  // Captura del sistema en tema oscuro, para el tema oscuro del portafolio
+  coverDark: inicioOscuro,
   stack: ['NestJS', 'Prisma', 'PostgreSQL', 'Supabase', 'Nuxt 4', 'TypeScript'],
   es: {
     status: 'En producción',

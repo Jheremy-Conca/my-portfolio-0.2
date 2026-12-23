@@ -156,6 +156,21 @@ const { t } = useLocale()
   color: #991b1b;
 }
 
+:global(.theme-dark .cv-card) {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(135deg, #0f766e 0%, #0f1715 100%);
+  border-color: rgba(94, 234, 212, 0.2);
+}
+
+:global(.theme-dark .cv-card:hover) {
+  box-shadow: 0 10px 26px -8px rgba(45, 212, 191, 0.55);
+}
+
+:global(.theme-dark .cv-card:hover .cv-card__btn) {
+  color: #0f766e;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cv-card:hover .cv-card__badge svg {
     animation: none;

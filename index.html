@@ -39,6 +39,12 @@
       name="twitter:image"
       content="https://jheremydev.netlify.app/og-image.png"
     />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-mode') === 'dark')
+          document.documentElement.classList.add('theme-dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

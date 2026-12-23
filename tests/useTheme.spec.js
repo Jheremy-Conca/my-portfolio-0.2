@@ -28,4 +28,16 @@ describe('useTheme', () => {
       BG_PRESETS[1].value,
     )
   })
+
+  it('cambia entre tema claro y oscuro y lo guarda', async () => {
+    const { mode, setMode, toggleMode } = useTheme()
+    setMode('light')
+    await nextTick()
+    expect(document.documentElement.classList.contains('theme-dark')).toBe(false)
+    toggleMode()
+    await nextTick()
+    expect(mode.value).toBe('dark')
+    expect(localStorage.getItem('portfolio-mode')).toBe('dark')
+    expect(document.documentElement.classList.contains('theme-dark')).toBe(true)
+  })
 })

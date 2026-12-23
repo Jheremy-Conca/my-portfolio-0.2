@@ -36,7 +36,7 @@
       </div>
 
       <div class="featured-card__shot">
-        <img :src="caso.cover" :alt="caso.title" loading="lazy" />
+        <img :src="portada" :alt="caso.title" loading="lazy" />
       </div>
     </BaseCard>
   </router-link>
@@ -47,10 +47,16 @@ import { computed } from 'vue'
 import { Icon } from '@iconify/vue'
 import BaseCard from '../ui/BaseCard.vue'
 import { useLocale } from '../../composables/useLocale'
+import { useTheme } from '../../composables/useTheme'
 import caso from '../../data/casos/sistema-de-gestion'
 
 const { t, locale } = useLocale()
 const texto = computed(() => caso[locale.value] ?? caso.es)
+
+const { mode } = useTheme()
+const portada = computed(() =>
+  mode.value === 'dark' ? caso.coverDark : caso.cover,
+)
 </script>
 
 <style scoped>
@@ -130,8 +136,8 @@ const texto = computed(() => caso[locale.value] ?? caso.es)
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 6px #4ade80;
+  background: var(--status);
+  box-shadow: 0 0 6px var(--status);
 }
 
 .featured-card__title {
@@ -146,7 +152,7 @@ const texto = computed(() => caso[locale.value] ?? caso.es)
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
-  color: #e9d5ff;
+  color: var(--accent-soft);
 }
 
 .featured-card__desc {
@@ -198,6 +204,16 @@ const texto = computed(() => caso[locale.value] ?? caso.es)
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 12px 30px rgba(10, 3, 15, 0.55);
   transition: transform 0.4s ease;
+}
+
+:global(.theme-dark .featured-card__shot img) {
+  border-color: rgba(94, 234, 212, 0.25);
+  box-shadow: 0 10px 34px -8px rgba(45, 212, 191, 0.55);
+}
+
+:global(.theme-dark .featured-card__status) {
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
 }
 
 .featured-link:hover .featured-card__shot img {

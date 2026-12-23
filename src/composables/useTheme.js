@@ -1,6 +1,7 @@
 import { ref, watch } from 'vue'
 
 const STORAGE_KEY = 'portfolio-bg-color'
+const MODE_KEY = 'portfolio-mode'
 
 // Paleta de fondos disponible desde el selector de color.
 export const BG_PRESETS = [
@@ -25,7 +26,34 @@ function readStored() {
 // Estado a nivel de módulo: el color de fondo es único para toda la app,
 // así evitamos que cada vista mute `document.body` por su cuenta.
 const bgColor = ref(readStored())
+
+// Tema: 'light' (morado) o 'dark' (oscuro con verde azulado)
+function readMode() {
+  try {
+    return localStorage.getItem(MODE_KEY) === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
+}
+const mode = ref(readMode())
 let started = false
+
+function applyMode(value) {
+  document.documentElement.classList.toggle('theme-dark', value === 'dark')
+}
+
+function setMode(value) {
+  mode.value = value === 'dark' ? 'dark' : 'light'
+  try {
+    localStorage.setItem(MODE_KEY, mode.value)
+  } catch {
+    /* almacenamiento no disponible: se aplica igual en memoria */
+  }
+}
+
+function toggleMode() {
+  setMode(mode.value === 'dark' ? 'light' : 'dark')
+}
 
 function applyBg(color) {
   document.documentElement.style.setProperty('--bg-color', color)
@@ -44,7 +72,16 @@ export function useTheme() {
   if (!started) {
     applyBg(bgColor.value)
     watch(bgColor, applyBg)
+    applyMode(mode.value)
+    watch(mode, applyMode)
     started = true
   }
-  return { bgColor, setBgColor, presets: BG_PRESETS }
+  return {
+    bgColor,
+    setBgColor,
+    presets: BG_PRESETS,
+    mode,
+    setMode,
+    toggleMode,
+  }
 }

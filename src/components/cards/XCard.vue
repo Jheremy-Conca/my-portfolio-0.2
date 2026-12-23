@@ -1,5 +1,5 @@
 <template>
-  <BaseCard bg="black" class="x-card">
+  <BaseCard bg="black" keep-bg class="x-card">
     <SocialTile
       icon="x"
       tile-bg="linear-gradient(145deg, #2b2b2b 0%, #0a0a0a 100%)"

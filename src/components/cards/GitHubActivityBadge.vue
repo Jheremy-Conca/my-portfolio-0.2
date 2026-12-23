@@ -79,7 +79,7 @@ onMounted(async () => {
 
 <style scoped>
 .gh-activity {
-  background: #141018;
+  background: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 18px;
   padding: 1rem 1.1rem;
@@ -128,13 +128,13 @@ onMounted(async () => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7c5cff;
+  background: var(--accent-strong);
   margin-top: 0.35rem;
   flex-shrink: 0;
 }
 
 .gh-activity__text a {
-  color: #7c5cff;
+  color: var(--accent-strong);
   text-decoration: none;
   font-weight: 600;
 }

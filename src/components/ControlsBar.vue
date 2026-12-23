@@ -14,7 +14,7 @@ import {
 } from './ui/dropdown-menu'
 
 const { locale, toggleLang, t } = useLocale()
-const { bgColor, setBgColor, presets } = useTheme()
+const { bgColor, setBgColor, presets, mode, toggleMode } = useTheme()
 
 const nextLang = computed(() => (locale.value === 'es' ? 'EN' : 'ES'))
 </script>
@@ -33,8 +33,36 @@ const nextLang = computed(() => (locale.value === 'es' ? 'EN' : 'ES'))
       <span>{{ nextLang }}</span>
     </Button>
 
-    <!-- Color de fondo -->
-    <DropdownMenu>
+    <!-- Tema claro / oscuro -->
+    <Button
+      variant="secondary"
+      size="icon"
+      class="controls-bar__btn"
+      :aria-label="mode === 'dark' ? t.ctrlLight : t.ctrlDark"
+      :title="mode === 'dark' ? t.ctrlLight : t.ctrlDark"
+      @click="toggleMode"
+    >
+      <svg
+        v-if="mode === 'dark'"
+        viewBox="0 0 24 24"
+        class="controls-bar__mode"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+        <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+        </g>
+      </svg>
+      <svg v-else viewBox="0 0 24 24" class="controls-bar__mode" aria-hidden="true">
+        <path
+          d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"
+          fill="currentColor"
+        />
+      </svg>
+    </Button>
+
+    <!-- Color de fondo (solo en el tema claro) -->
+    <DropdownMenu v-if="mode !== 'dark'">
       <DropdownMenuTrigger as-child>
         <Button
           variant="secondary"
@@ -87,6 +115,10 @@ const nextLang = computed(() => (locale.value === 'es' ? 'EN' : 'ES'))
   backdrop-filter: blur(10px);
 }
 
+:global(.theme-dark .controls-bar) {
+  background: rgba(5, 12, 11, 0.6);
+}
+
 .controls-bar__btn {
   border-radius: 999px;
 }
@@ -113,5 +145,9 @@ const nextLang = computed(() => (locale.value === 'es' ? 'EN' : 'ES'))
     top: 0.6rem;
     right: 0.6rem;
   }
+}
+.controls-bar__mode {
+  width: 18px;
+  height: 18px;
 }
 </style>

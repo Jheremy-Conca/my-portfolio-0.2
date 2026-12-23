@@ -110,7 +110,7 @@ const normalizedRepos = computed(() => {
 <style scoped>
 .project-card {
   --accent: #7c5cff;
-  background: #141018;
+  background: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 18px;
   overflow: hidden;
@@ -133,7 +133,7 @@ const normalizedRepos = computed(() => {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--accent) 0%, #0d0b12 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--surface-deep) 100%);
 }
 
 .project-card__image {

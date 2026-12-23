@@ -1,6 +1,7 @@
 <template>
   <BaseCard
     bg="url('/animation-portfolio-github.gif') no-repeat center / cover"
+    keep-bg
     class="github-card"
   >
     <div class="overlay"></div>

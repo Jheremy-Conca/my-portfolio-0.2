@@ -16,8 +16,8 @@
           <span v-for="tech in caso.stack" :key="tech" class="case__chip">{{ tech }}</span>
         </div>
       </div>
-      <button class="case__hero-shot" type="button" @click="abrir(caso.cover, caso.title)">
-        <img :src="caso.cover" :alt="caso.title" />
+      <button class="case__hero-shot" type="button" @click="abrir(portada, caso.title)">
+        <img :src="portada" :alt="caso.title" />
       </button>
     </header>
 
@@ -177,6 +177,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { useLocale } from '../composables/useLocale'
+import { useTheme } from '../composables/useTheme'
 import NotFoundView from './NotFoundView.vue'
 import sistemaDeGestion from '../data/casos/sistema-de-gestion'
 
@@ -186,6 +187,13 @@ const route = useRoute()
 const { t, locale } = useLocale()
 
 const caso = computed(() => casos[route.params.slug])
+
+const { mode } = useTheme()
+const portada = computed(() =>
+  mode.value === 'dark' && caso.value?.coverDark
+    ? caso.value.coverDark
+    : caso.value?.cover,
+)
 const texto = computed(() => caso.value?.[locale.value] ?? caso.value?.es)
 
 const visor = ref(null)
@@ -251,8 +259,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 6px #4ade80;
+  background: var(--status);
+  box-shadow: 0 0 6px var(--status);
 }
 
 .case__title {
@@ -264,7 +272,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 .case__client {
   margin: 0 0 14px;
   font-weight: 600;
-  color: #e9d5ff;
+  color: var(--accent-soft);
 }
 
 .case__summary {
@@ -369,7 +377,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 }
 
 .case__list li::marker {
-  color: #c4b5fd;
+  color: var(--accent-mid);
 }
 
 .case__grid {
@@ -403,7 +411,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 .case__box-icon {
   width: 28px;
   height: 28px;
-  color: #e9d5ff;
+  color: var(--accent-soft);
   margin-bottom: 8px;
 }
 
@@ -418,7 +426,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid #a78bfa;
+  border-left: 3px solid var(--accent-line);
 }
 
 .case__challenge p {
@@ -433,7 +441,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 }
 
 .case__challenge strong {
-  color: #e9d5ff;
+  color: var(--accent-soft);
 }
 
 .case__gallery {

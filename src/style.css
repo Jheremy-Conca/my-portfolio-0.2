@@ -48,6 +48,37 @@
   --ring: #7c5cff;
 }
 
+:root {
+  /* Acentos que cambian con el tema */
+  --accent-strong: #7c5cff;
+  --accent-soft: #e9d5ff;
+  --accent-mid: #c4b5fd;
+  --accent-line: #a78bfa;
+  --status: #4ade80;
+  --surface: #141018;
+  --surface-deep: #0d0b12;
+  --page: #0a080e;
+}
+
+/* Tema oscuro: negro verdoso con acentos verde azulado */
+.theme-dark {
+  --bg-color: #050908 !important;
+  --background: #050908;
+  --card: #0f1715;
+  --popover: #0f1715;
+  --primary: #5eead4;
+  --ring: #5eead4;
+  --border: rgba(94, 234, 212, 0.16);
+  --accent-strong: #2dd4bf;
+  --accent-soft: #5eead4;
+  --accent-mid: #5eead4;
+  --accent-line: #2dd4bf;
+  --status: #2dd4bf;
+  --surface: #0f1715;
+  --surface-deep: #0a100f;
+  --page: #050908;
+}
+
 @theme inline {
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);

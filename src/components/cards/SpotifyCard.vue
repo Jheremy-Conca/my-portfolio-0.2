@@ -1,6 +1,6 @@
 <template>
   <!-- Loading -->
-  <BaseCard v-if="isLoading" bg="#121212" class="spotify-card state-card">
+  <BaseCard v-if="isLoading" bg="#121212" keep-bg class="spotify-card state-card">
     <div class="loader-content">
       <Icon icon="mdi:spotify" class="spotify-icon spin" />
       <div class="loader">{{ t.spotifyLoading }}</div>
@@ -11,6 +11,7 @@
   <BaseCard
     v-else-if="track"
     :bg="`url(${albumImage}) center / cover no-repeat`"
+    keep-bg
     class="spotify-card"
   >
     <Icon icon="mdi:spotify" class="spotify-icon" />
@@ -45,7 +46,7 @@
   </BaseCard>
 
   <!-- Offline -->
-  <BaseCard v-else bg="#121212" class="spotify-card state-card">
+  <BaseCard v-else bg="#121212" keep-bg class="spotify-card state-card">
     <Icon icon="mdi:spotify" class="spotify-icon static" />
     <div class="offline-content">
       <p class="offline-title">{{ t.spotifyOfflineTitle }}</p>

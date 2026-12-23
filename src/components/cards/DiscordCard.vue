@@ -130,6 +130,10 @@ onUnmounted(() => clearInterval(intervalId))
   height: 24px;
   border-radius: 50%;
   border: 4px solid #1f2b55;
+}
+
+:global(.theme-dark .status-indicator) {
+  border-color: #0f1715;
   background-color: #43b581;
   z-index: 1;
 }

@@ -23,7 +23,7 @@ const { t } = useLocale()
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: #0a080e;
+  background: var(--page);
   color: #fff;
   padding: 2rem;
 }
@@ -32,7 +32,7 @@ const { t } = useLocale()
   font-size: 5.5rem;
   font-weight: 800;
   margin: 0;
-  background: linear-gradient(135deg, #7c5cff 0%, #2a1f4d 100%);
+  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--surface-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -55,7 +55,7 @@ const { t } = useLocale()
 .not-found__btn {
   padding: 0.6rem 1.3rem;
   border-radius: 999px;
-  background: #7c5cff;
+  background: var(--accent-strong);
   color: #0a080e;
   text-decoration: none;
   font-weight: 600;
