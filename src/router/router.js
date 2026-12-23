@@ -9,6 +9,11 @@ const routes = [
     component: () => import('../views/Projects.vue'),
   },
   {
+    path: '/projects/:slug',
+    name: 'project-detail',
+    component: () => import('../views/ProjectDetail.vue'),
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('../views/NotFoundView.vue'),

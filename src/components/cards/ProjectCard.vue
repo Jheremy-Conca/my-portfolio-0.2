@@ -37,6 +37,15 @@
           {{ repo.label }}
         </a>
 
+        <router-link
+          v-if="caseRoute"
+          :to="caseRoute"
+          class="project-card__btn"
+          @click.stop
+        >
+          {{ t.projectSeeCase }}
+        </router-link>
+
         <a
           v-if="caseStudyUrl"
           :href="caseStudyUrl"
@@ -86,6 +95,7 @@ const props = defineProps({
   repos: { type: Array, default: () => [] },
   // Enlace opcional a un estudio de caso / write-up del proyecto.
   caseStudyUrl: { type: String, default: '' },
+  caseRoute: { type: String, default: '' },
   stack: { type: Array, default: () => [] },
   accentColor: { type: String, default: '#7c5cff' },
 })

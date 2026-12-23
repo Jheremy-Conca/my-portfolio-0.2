@@ -53,7 +53,27 @@ const dictionary = {
     projectCode: 'Código',
     projectCaseStudy: 'Estudio de caso',
 
-    // Tarjeta de proyecto destacado (home)
+    // Tarjeta de proyecto destacado (home) y página del proyecto
+    featuredLabel: 'Proyecto destacado',
+    featuredAlso: 'También:',
+    featuredSeeMore: 'Ver el proyecto completo',
+    projectSeeCase: 'Ver proyecto completo',
+    caseBack: '← Volver a proyectos',
+    caseProblem: 'El problema',
+    caseSolution: 'La solución',
+    caseUseCases: 'Casos de uso',
+    caseChallenges: 'Retos técnicos y cómo los resolví',
+    caseProblemLabel: 'Problema',
+    caseSolutionLabel: 'Solución',
+    caseArchitecture: 'Arquitectura',
+    caseSecurity: 'Seguridad',
+    caseOperations: 'Calidad y operación',
+    caseStack: 'Tecnologías',
+    caseGallery: 'Capturas del sistema',
+    caseLabels: 'Etiquetas que imprime',
+    casePending: 'Pendientes y limitaciones',
+    caseSampleData: 'Las capturas usan datos de ejemplo.',
+    caseClose: 'Cerrar',
 
     // GitHub
     githubTitle: 'Github',
@@ -116,6 +136,27 @@ const dictionary = {
     projectDemo: 'View demo',
     projectCode: 'Code',
     projectCaseStudy: 'Case study',
+    // Featured project card (home) and project page
+    featuredLabel: 'Featured project',
+    featuredAlso: 'Also:',
+    featuredSeeMore: 'See the full project',
+    projectSeeCase: 'See full project',
+    caseBack: '← Back to projects',
+    caseProblem: 'The problem',
+    caseSolution: 'The solution',
+    caseUseCases: 'Use cases',
+    caseChallenges: 'Technical challenges and how I solved them',
+    caseProblemLabel: 'Problem',
+    caseSolutionLabel: 'Solution',
+    caseArchitecture: 'Architecture',
+    caseSecurity: 'Security',
+    caseOperations: 'Quality and operations',
+    caseStack: 'Tech stack',
+    caseGallery: 'System screenshots',
+    caseLabels: 'Labels it prints',
+    casePending: 'Pending work and limitations',
+    caseSampleData: 'Screenshots use sample data.',
+    caseClose: 'Close',
 
     // Featured project card (home)
 

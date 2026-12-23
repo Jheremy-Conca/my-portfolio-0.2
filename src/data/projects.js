@@ -46,7 +46,9 @@ export const projects = [
       'Puppeteer',
       'PowerShell/GDI+',
     ],
-    accentColor: '#0d9488',
+    accentColor: '#7552a1',
+    // Página con el proyecto completo (views/ProjectDetail.vue).
+    caseRoute: '/projects/sistema-de-gestion',
   },
   {
     title: 'Cuotero — Cobranza de ventas a cuotas',

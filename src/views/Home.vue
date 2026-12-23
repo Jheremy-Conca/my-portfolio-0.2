@@ -11,6 +11,9 @@
       <SwitchIgCard />
     </div>
 
+    <!-- Proyecto destacado (fila completa) -->
+    <FeaturedProjectCard class="card-featured" />
+
     <!-- FILA 2: Years (3) + LinkedIn (3) + Projects (6) -->
     <YearsCard class="card-years" />
     <LinkedinCard class="card-in" />
@@ -38,6 +41,7 @@ import AboutCard from '../components/cards/AboutCard.vue'
 import SwitchIgCard from '../components/cards/SwitchIgCard.vue'
 import YearsCard from '../components/cards/YearsCard.vue'
 import LinkedinCard from '../components/cards/LinkedinCard.vue'
+import FeaturedProjectCard from '../components/cards/FeaturedProjectCard.vue'
 import ProjectsCard from '../components/cards/ProjectsCard.vue'
 import GithubCard from '../components/cards/GithubCard.vue'
 import TechStackCard from '../components/cards/TechStackCard.vue'
@@ -70,6 +74,11 @@ const { t } = useLocale()
 
 .bento-grid > * {
   min-width: 0;
+}
+
+/* ░░░░░ PROYECTO DESTACADO ░░░░░ */
+.card-featured {
+  grid-column: span 12;
 }
 
 /* ░░░░░ FILA 1 ░░░░░ */
@@ -128,7 +137,8 @@ const { t } = useLocale()
     grid-template-columns: repeat(6, 1fr);
   }
 
-  .card-about {
+  .card-about,
+  .card-featured {
     grid-column: span 6;
   }
   .card-side {
@@ -168,6 +178,12 @@ const { t } = useLocale()
   }
   .card-spotify {
     grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 641px) {
+  .card-featured {
+    grid-row: span 2;
   }
 }
 
