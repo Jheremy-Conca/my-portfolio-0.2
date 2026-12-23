@@ -1,20 +1,39 @@
 <template>
-  <div class="base-card" :class="{ hoverable }" :style="{ background: bg }">
+  <div
+    class="base-card"
+    :class="{ hoverable }"
+    :style="{ background: fondo, '--tint': tint }"
+  >
     <slot />
   </div>
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
+  // Fondo explícito (imágenes, colores de marca). Si se pasa, manda.
   bg: {
     type: String,
-    default: 'linear-gradient(150deg, #17534c 0%, #0f2c28 100%)',
+    default: '',
+  },
+  // Color de acento en formato "r, g, b": tiñe el fondo oscuro,
+  // el borde y el brillo al pasar el mouse.
+  tint: {
+    type: String,
+    default: '45, 212, 191',
   },
   hoverable: {
     type: Boolean,
     default: true,
   },
 })
+
+const fondo = computed(
+  () =>
+    props.bg ||
+    `linear-gradient(150deg, rgba(${props.tint}, 0.3) 0%, #0f1715 65%)`,
+)
 </script>
 
 <style scoped>
@@ -25,7 +44,8 @@ defineProps({
   box-sizing: border-box;
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(94, 234, 212, 0.22);
+  background-color: #0f1715;
+  border: 1px solid rgba(var(--tint), 0.3);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -38,9 +58,9 @@ defineProps({
 
 .base-card.hoverable:hover {
   transform: translateY(-5px);
-  border-color: rgba(94, 234, 212, 0.35);
+  border-color: rgba(var(--tint), 0.5);
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.5),
-    0 0 24px -8px rgba(45, 212, 191, 0.45);
+    0 0 26px -8px rgba(var(--tint), 0.55);
 }
 </style>

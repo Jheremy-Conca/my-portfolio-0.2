@@ -17,7 +17,7 @@ describe('useTheme', () => {
     const { bgColor, setBgColor } = useTheme()
     setBgColor(BG_PRESETS[2].value)
     expect(bgColor.value).toBe(BG_PRESETS[2].value)
-    expect(localStorage.getItem('portfolio-bg-color')).toBe(BG_PRESETS[2].value)
+    expect(localStorage.getItem('portfolio-bg-color-v2')).toBe(BG_PRESETS[2].value)
   })
 
   it('aplica el color como variable CSS --bg-color', async () => {

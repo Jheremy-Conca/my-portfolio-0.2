@@ -1,5 +1,5 @@
 <template>
-  <BaseCard bg="linear-gradient(150deg, #14b8a6 0%, #0f766e 100%)" class="years-card">
+  <BaseCard tint="251, 113, 133" class="years-card">
     <p class="label">{{ t.age }}</p>
     <h1 class="number">22</h1>
     <p class="label">{{ t.years }}</p>

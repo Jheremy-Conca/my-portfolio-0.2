@@ -1,6 +1,6 @@
 <template>
   <BaseCard
-    bg="linear-gradient(150deg, #059669 0%, #064e3b 100%)"
+    tint="129, 140, 248"
     class="discord-card"
     :class="statusClass"
   >
@@ -17,6 +17,7 @@
 </template>
 
 <script setup>
+import BaseCard from '../ui/BaseCard.vue'
 import { computed, onMounted, onUnmounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useDiscord } from '../../composables/useDiscord'
@@ -53,8 +54,6 @@ onUnmounted(() => clearInterval(intervalId))
   display: flex;
   justify-content: center;
   align-items: center;
-  /* 👇 Agregamos el fondo directamente aquí */
-  background-color: #065f46;
   border-radius: 12px; /* Opcional: para que tenga bordes redondeados bonitos */
 }
 

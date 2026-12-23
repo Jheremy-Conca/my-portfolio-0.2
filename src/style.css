@@ -10,7 +10,7 @@
    (ver composables/useTheme.js).
    ============================================================ */
 :root {
-  --bg-color: #071311;
+  --bg-color: #050908;
 
   /* Tipografía del proyecto:
      - display: Space Grotesk (geométrica, técnica) para títulos y números grandes
@@ -22,10 +22,10 @@
 
   --radius: 0.75rem;
 
-  --background: #071311;
+  --background: #050908;
   --foreground: #ffffff;
 
-  --card: #12302b;
+  --card: #0f1715;
   --card-foreground: #ffffff;
 
   --popover: #0f1715;
@@ -84,11 +84,6 @@
 body {
   margin: 0;
   background-color: var(--bg-color);
-  background-image:
-    radial-gradient(900px 600px at 10% -10%, rgba(45, 212, 191, 0.16), transparent 60%),
-    radial-gradient(800px 600px at 100% 20%, rgba(34, 211, 238, 0.1), transparent 60%),
-    radial-gradient(900px 700px at 50% 110%, rgba(16, 185, 129, 0.12), transparent 60%);
-  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
   font-synthesis: none;

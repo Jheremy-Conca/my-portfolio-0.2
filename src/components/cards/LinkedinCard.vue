@@ -1,5 +1,5 @@
 <template>
-  <BaseCard bg="linear-gradient(150deg, #0284c7 0%, #0c4a6e 100%)" class="linkedin-card">
+  <BaseCard tint="56, 189, 248" class="linkedin-card">
     <h1>in</h1>
     <a
       href="https://www.linkedin.com/in/jheremy-william-conca-51aab7344/"

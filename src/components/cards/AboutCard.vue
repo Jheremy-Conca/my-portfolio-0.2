@@ -1,5 +1,5 @@
 <template>
-  <BaseCard class="about-card">
+  <BaseCard tint="52, 211, 153" class="about-card">
     <div class="text-container">
       <h2>{{ titulo }}</h2>
       <p>{{ descripcion }}</p>

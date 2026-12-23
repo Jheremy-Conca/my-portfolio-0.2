@@ -33,7 +33,8 @@ const { locale, toggleLang, t } = useLocale()
   border: none;
   border-radius: 18px;
   cursor: pointer;
-  background: linear-gradient(150deg, #0891b2 0%, #164e63 100%);
+  background: linear-gradient(150deg, rgba(167, 139, 250, 0.34) 0%, #0f1715 70%);
+  border: 1px solid rgba(167, 139, 250, 0.3);
   color: #fff;
   transition:
     transform 0.2s ease,
@@ -46,7 +47,8 @@ const { locale, toggleLang, t } = useLocale()
 }
 
 .lang-card--en {
-  background: linear-gradient(150deg, #0d9488 0%, #134e4a 100%);
+  background: linear-gradient(150deg, rgba(56, 189, 248, 0.34) 0%, #0f1715 70%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .lang-card__flag {
