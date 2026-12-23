@@ -11,25 +11,27 @@
       <SwitchIgCard />
     </div>
 
-    <!-- FILA 2: Years (3) + LinkedIn (3) + Projects (6) -->
+    <!-- FILA 2: Proyecto destacado (8) + Proyectos/CV apilados (4) -->
+    <FeaturedProjectCard class="card-featured" />
+    <div class="card-stack">
+      <ProjectsCard />
+      <CvCard />
+    </div>
+
+    <!-- FILA 3: Years (3) + LinkedIn (3) + Weather (6) -->
     <YearsCard class="card-years" />
     <LinkedinCard class="card-in" />
-    <ProjectsCard class="card-projects" />
+    <WeatherCard class="card-weather" />
 
-    <!-- FILA 3: Github (4) + Stack (4) + Email (4) -->
+    <!-- FILA 4: Github (4) + Stack (4) + Email (4) -->
     <GithubCard class="card-github" />
     <TechStackCard class="card-tech" />
     <EmailCard class="card-email" />
 
-    <!-- FILA 4: Weather (6) + X (3) + Discord (3) -->
-    <WeatherCard class="card-weather" />
+    <!-- FILA 5: Spotify (6) + X (3) + Discord (3) -->
+    <SpotifyCard class="card-spotify" />
     <XCard class="card-x" />
     <DiscordCard class="card-discord" />
-
-    <!-- FILA 5: Spotify (4) + Idioma (4) + CV (4) -->
-    <LanguageCard class="card-lang" />
-    <CvCard class="card-cv" />
-    <SpotifyCard class="card-spotify" />
   </div>
 </template>
 
@@ -38,6 +40,7 @@ import AboutCard from '../components/cards/AboutCard.vue'
 import SwitchIgCard from '../components/cards/SwitchIgCard.vue'
 import YearsCard from '../components/cards/YearsCard.vue'
 import LinkedinCard from '../components/cards/LinkedinCard.vue'
+import FeaturedProjectCard from '../components/cards/FeaturedProjectCard.vue'
 import ProjectsCard from '../components/cards/ProjectsCard.vue'
 import GithubCard from '../components/cards/GithubCard.vue'
 import TechStackCard from '../components/cards/TechStackCard.vue'
@@ -46,7 +49,6 @@ import WeatherCard from '../components/cards/WeatherCard.vue'
 import XCard from '../components/cards/XCard.vue'
 import DiscordCard from '../components/cards/DiscordCard.vue'
 import SpotifyCard from '../components/cards/SpotifyCard.vue'
-import LanguageCard from '../components/cards/LanguageCard.vue'
 import CvCard from '../components/cards/CvCard.vue'
 
 import { useLocale } from '../composables/useLocale'
@@ -84,40 +86,50 @@ const { t } = useLocale()
 }
 
 /* ░░░░░ FILA 2 ░░░░░ */
-.card-years {
-  grid-column: span 3;
+.card-featured {
+  grid-column: span 8;
 }
-.card-in {
-  grid-column: span 3;
+
+.card-stack {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
-.card-projects {
-  grid-column: span 6;
+
+.card-stack > :first-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.card-stack > :last-child {
+  flex: 0 0 auto;
+  height: auto;
 }
 
 /* ░░░░░ FILA 3 ░░░░░ */
+.card-years,
+.card-in {
+  grid-column: span 3;
+}
+.card-weather {
+  grid-column: span 6;
+}
+
+/* ░░░░░ FILA 4 ░░░░░ */
 .card-github,
 .card-tech,
 .card-email {
   grid-column: span 4;
 }
 
-/* ░░░░░ FILA 4 ░░░░░ */
-.card-weather {
+/* ░░░░░ FILA 5 ░░░░░ */
+.card-spotify {
   grid-column: span 6;
 }
 .card-x,
 .card-discord {
   grid-column: span 3;
-}
-
-/* ░░░░░ FILA 5 ░░░░░ */
-
-.card-lang,
-.card-cv {
-  grid-column: span 3;
-}
-.card-spotify {
-  grid-column: span 6;
 }
 
 /* =======================
@@ -128,46 +140,37 @@ const { t } = useLocale()
     grid-template-columns: repeat(6, 1fr);
   }
 
-  .card-about {
+  .card-about,
+  .card-side,
+  .card-featured,
+  .card-stack,
+  .card-weather,
+  .card-spotify {
     grid-column: span 6;
   }
-  .card-side {
-    grid-column: span 6;
+
+  .card-side,
+  .card-stack {
     flex-direction: row;
   }
 
-  .card-years {
-    grid-column: span 3;
+  .card-stack > :first-child,
+  .card-stack > :last-child {
+    flex: 1 1 0;
+    height: 100%;
   }
-  .card-in {
+
+  .card-years,
+  .card-in,
+  .card-x,
+  .card-discord {
     grid-column: span 3;
-  }
-  .card-projects {
-    grid-column: span 6;
   }
 
   .card-github,
   .card-tech,
   .card-email {
     grid-column: span 2;
-  }
-
-  .card-weather {
-    grid-column: span 6;
-  }
-  .card-x,
-  .card-discord {
-    grid-column: span 3;
-  }
-
-  .card-lang {
-    grid-column: span 3;
-  }
-  .card-cv {
-    grid-column: span 3;
-  }
-  .card-spotify {
-    grid-column: span 6;
   }
 }
 
@@ -181,8 +184,18 @@ const { t } = useLocale()
     grid-column: 1 / -1 !important;
   }
 
-  .card-side {
-    flex-direction: row;
+  .card-stack {
+    flex-direction: column;
+  }
+
+  .card-stack > :first-child,
+  .card-stack > :last-child {
+    flex: 0 0 auto;
+    height: auto;
+  }
+
+  .card-stack > :first-child {
+    min-height: 200px;
   }
 }
 </style>

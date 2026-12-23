@@ -35,7 +35,7 @@ const dictionary = {
   es: {
     // About / Home
     greeting: '👋 Hola, soy',
-    bio: 'Actualmente trabajo con Nuxt.js, NestJS, PostgreSQL, Supabase y Prisma. Me encanta aprender cosas nuevas, experimentar con tecnologías modernas y siempre doy lo mejor de mí en mi trabajo.',
+    bio: 'Desarrollador full stack en Lima, Perú. Construyo aplicaciones de principio a fin que ya resuelven problemas de negocios reales: etiquetado industrial, cobranza a cuotas y pedidos en cafeterías.',
     age: 'EDAD',
     years: 'AÑOS',
 
@@ -52,6 +52,12 @@ const dictionary = {
     projectDemo: 'Ver demo',
     projectCode: 'Código',
     projectCaseStudy: 'Estudio de caso',
+
+    // Tarjeta de proyecto destacado (home)
+    featuredLabel: 'Proyecto destacado',
+    featuredStatus: 'En producción',
+    featuredAlso: 'También:',
+    featuredCta: 'Ver todos los proyectos',
 
     // GitHub
     githubTitle: 'Github',
@@ -100,7 +106,7 @@ const dictionary = {
   },
   en: {
     greeting: "👋 Hi, I'm",
-    bio: "I'm currently working with Nuxt.js, NestJS, PostgreSQL, Supabase and Prisma. I love learning new things, experimenting with modern technologies and always giving my best at work.",
+    bio: 'Full stack developer based in Lima, Peru. I build applications end to end that already solve real business problems: industrial labeling, installment collections and café ordering.',
     age: 'AGE',
     years: 'YEARS',
 
@@ -114,6 +120,12 @@ const dictionary = {
     projectDemo: 'View demo',
     projectCode: 'Code',
     projectCaseStudy: 'Case study',
+
+    // Featured project card (home)
+    featuredLabel: 'Featured project',
+    featuredStatus: 'In production',
+    featuredAlso: 'Also:',
+    featuredCta: 'See all projects',
 
     githubTitle: 'Github',
     githubDesc: 'My GitHub profile, where I upload my projects.',
