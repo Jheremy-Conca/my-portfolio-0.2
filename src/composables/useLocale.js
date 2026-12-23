@@ -85,7 +85,6 @@ const dictionary = {
     weatherCold: 'Frío',
 
     // Discord
-    emailTitle: 'Escríbeme',
     ctrlDark: 'Tema oscuro',
     ctrlLight: 'Tema claro',
     discordTitle: 'Discord',
@@ -170,7 +169,6 @@ const dictionary = {
     weatherMild: 'Mild',
     weatherCold: 'Cold',
 
-    emailTitle: 'Write me',
     ctrlDark: 'Dark theme',
     ctrlLight: 'Light theme',
     discordTitle: 'Discord',
