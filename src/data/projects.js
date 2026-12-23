@@ -1,6 +1,4 @@
-// Lista de proyectos del portafolio. La usan la vista /projects y la
-// tarjeta destacada del home (FeaturedProjectCard), que muestra el que
-// tiene `featured: true`.
+// Lista de proyectos del portafolio (vista /projects).
 import gestionRolesImg from '../assets/projects/gestion-roles/usuarios.png'
 import gestionAcademicaImg from '../assets/projects/gestion-academica/dashboard.png'
 import clinicaAmbulatoriaImg from '../assets/projects/clinica-ambulatoria/menu-principal.png'
@@ -9,15 +7,17 @@ import cercayaImg from '../assets/projects/cercaya/mapa.png'
 import ecommerceImg from '../assets/projects/ecommerce/dashboard.png'
 import reservafyImg from '../assets/projects/reservafy/dashboard.png'
 import etiquetadoImg from '../assets/projects/chemical/chemical.png'
+import cuoteroImg from '../assets/projects/cuotero/portada.webp'
+import finanzasImg from '../assets/projects/finanzas/portada.webp'
+import cafeteriaImg from '../assets/projects/cafeteria/resumen.webp'
+import peregrinoImg from '../assets/projects/peregrino/juego.webp'
 
 export const projects = [
   {
     title: 'Sistema de Gestión — Excellence Chemical S.A.C.',
-    featured: true,
     description:
       'Sistema en producción para Excellence Chemical S.A.C.: etiquetado de insumos con QR, documentación ISO y KPIs, pedidos, cotizaciones y gestión de usuarios. API REST (NestJS + Prisma + PostgreSQL), panel administrativo (Nuxt/Vue) y un agente de impresión standalone que controla una impresora térmica Epson vía PowerShell/GDI+. Incluye etiquetas con rombo de seguridad NFPA 704, permisos granulares por rol y una cola de trabajos por polling para imprimir desde una laptop remota sin exponer puertos.',
     image: etiquetadoImg,
-    demoUrl: 'https://sistema-de-etiquetado-v2-frontend.vercel.app',
     repos: [
       {
         label: 'Frontend',
@@ -32,14 +32,6 @@ export const projects = [
         url: 'https://github.com/ExcellenceChemical-Sistemas/agente-impresion',
       },
     ],
-    // Privado por ahora: hay que compartirlo como público desde Claude
-    // (menú Compartir → "Make public") para que el enlace funcione.
-    caseStudyUrl: 'https://claude.ai/artifact/P2qs7jHhKww6nGvzXVEyXZ',
-    // Resumen corto para la tarjeta destacada del home.
-    summary: {
-      es: 'Sistema de gestión para una empresa química: etiquetado de insumos con QR, documentación ISO, KPIs, pedidos y cotizaciones, con un agente que imprime en una impresora térmica.',
-      en: 'Management system for a chemical company: QR labeling of supplies, ISO documentation, KPIs, orders and quotes, plus an agent that prints to a thermal printer.',
-    },
     stack: [
       'NestJS',
       'Prisma',
@@ -60,7 +52,7 @@ export const projects = [
     title: 'Cuotero — Cobranza de ventas a cuotas',
     description:
       'Sistema de cobranza de ventas a cuotas para una tienda. Incluye una PWA para que el cobrador registre pagos en la calle desde el celular, que funciona sin conexión. API en Hono sobre Cloudflare, con datos en Supabase.',
-    image: '',
+    image: cuoteroImg,
     demoUrl: '',
     repos: [
       {
@@ -79,7 +71,7 @@ export const projects = [
     title: 'Finanzas — App de finanzas personales',
     description:
       'App de finanzas personales con metas y fondos de ahorro. Backend en NestJS con TypeScript y Prisma, respaldado por 159 pruebas automatizadas.',
-    image: '',
+    image: finanzasImg,
     demoUrl: '',
     repos: [
       {
@@ -98,7 +90,7 @@ export const projects = [
     title: 'Café Central — Pedidos por QR',
     description:
       'Sistema de pedidos para cafeterías: el cliente pide escaneando el QR de su mesa y paga con Yape o Plin, y el negocio sigue los pedidos en paneles en tiempo real con Supabase Realtime.',
-    image: '',
+    image: cafeteriaImg,
     demoUrl: '',
     repos: [
       {
@@ -117,7 +109,7 @@ export const projects = [
     title: 'El Peregrino — Juego pixel art (en desarrollo)',
     description:
       'Juego pixel art para estudiar doctrina adventista de forma entretenida. Hecho con Phaser 3 dentro de Nuxt, instalable como PWA y jugable sin conexión.',
-    image: '',
+    image: peregrinoImg,
     demoUrl: 'https://jheremy-conca.github.io/PEREGRINO/',
     repoUrl: 'https://github.com/Jheremy-Conca/PEREGRINO',
     stack: ['Phaser 3', 'Nuxt', 'PWA'],
@@ -261,4 +253,3 @@ export const projects = [
   },
 ]
 
-export const featuredProject = projects.find((p) => p.featured) ?? projects[0]

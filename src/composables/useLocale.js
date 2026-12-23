@@ -54,10 +54,6 @@ const dictionary = {
     projectCaseStudy: 'Estudio de caso',
 
     // Tarjeta de proyecto destacado (home)
-    featuredLabel: 'Proyecto destacado',
-    featuredStatus: 'En producción',
-    featuredAlso: 'También:',
-    featuredCta: 'Ver todos los proyectos',
 
     // GitHub
     githubTitle: 'Github',
@@ -122,10 +118,6 @@ const dictionary = {
     projectCaseStudy: 'Case study',
 
     // Featured project card (home)
-    featuredLabel: 'Featured project',
-    featuredStatus: 'In production',
-    featuredAlso: 'Also:',
-    featuredCta: 'See all projects',
 
     githubTitle: 'Github',
     githubDesc: 'My GitHub profile, where I upload my projects.',
