@@ -55,8 +55,8 @@ hover lift, `bg` prop). Most cards wrap their content in `<BaseCard>`.
 
 `src/components/ControlsBar.vue` is a fixed floating cluster (top-right, on every route) with
 two shadcn-vue controls: a language toggle (`Button`) and a background-color picker
-(`DropdownMenu` of swatches). It is the primary UI for both features; `LanguageCard` in the
-bento grid is a second entry point to the same shared locale state.
+(`DropdownMenu` of swatches). It is the only language toggle on the home page —
+`LanguageCard.vue` still exists but is no longer placed in the bento grid.
 
 ### Composables (`src/composables/`)
 
@@ -81,9 +81,11 @@ Plain functions returning refs/computed. External APIs are called directly from 
 
 ### Data that lives in source
 
-- Projects list: a `ref([...])` array literal inside `views/Projects.vue`. Screenshots are
-  imported from `src/assets/projects/<slug>/`. Filter chips derive their tech list from the
-  `stack` arrays.
+- Projects list: `src/data/projects.js` (exported `projects` array, shared by `views/Projects.vue`
+  and the home's `FeaturedProjectCard`). Screenshots are imported from
+  `src/assets/projects/<slug>/`; a project with `image: ''` renders a letter placeholder. Filter
+  chips derive their tech list from the `stack` arrays. The project with `featured: true` (or the
+  first one) is shown in `FeaturedProjectCard`, which uses its optional `summary: { es, en }`.
 - Tech stack icons: `src/constants/techIcons.js`.
 
 ## Conventions
@@ -95,5 +97,7 @@ Plain functions returning refs/computed. External APIs are called directly from 
   the registry tarball for the version reka-ui otherwise resolves (3.17.9) currently 404s.
   Remove it once upstream is fixed.
 - `package.json` `name` is `jheremyxv`.
+- `public/og-image.png` (1200×630) is the social preview; `index.html` references it with the
+  absolute `https://jheremydev.netlify.app/` URL, as Open Graph requires.
 - Assets by absolute path (e.g. `/madrugada.png`, `/senku.png`) resolve from `public/`;
   assets `import`ed in script resolve from `src/assets/` through Vite.
