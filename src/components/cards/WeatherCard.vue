@@ -2,8 +2,10 @@
   <BaseCard bg="linear-gradient(135deg, #2080a0, #0a3040)" class="weather-card">
     <div class="weather-content">
       <div class="main-info">
-        <div class="icon">{{ weatherIcon }}</div>
-        <div class="temperature">{{ temperature }}°C</div>
+        <div class="icon"><WeatherIcon :kind="weatherKind" /></div>
+        <div class="temperature">
+          {{ temperature != null ? Math.round(temperature) : '--' }}<span>°C</span>
+        </div>
       </div>
 
       <div class="details">
@@ -13,7 +15,7 @@
       </div>
 
       <div class="state-image">
-        <img :src="stateImage" alt="" @error="useFallback" />
+        <SkyScene :period="period" />
       </div>
     </div>
   </BaseCard>
@@ -21,17 +23,19 @@
 
 <script setup>
 import BaseCard from '../ui/BaseCard.vue'
+import WeatherIcon from '../ui/WeatherIcon.vue'
+import SkyScene from '../ui/SkyScene.vue'
 import { useWeather } from '../../composables/useWeather.js'
 import { computed } from 'vue'
 import { useLocale } from '../../composables/useLocale'
 
 const { t } = useLocale()
 
-const { temperature, localTime, weatherIcon, stateImage, useFallback } =
-  useWeather()
+const { temperature, localTime, weatherKind, period } = useWeather()
 
 // Traduce la condición climática según la temperatura actual
 const weatherLabel = computed(() => {
+  if (temperature.value == null) return '…'
   if (temperature.value >= 25) return t.value.weatherWarm
   if (temperature.value <= 15) return t.value.weatherCold
   return t.value.weatherMild
@@ -66,13 +70,25 @@ const weatherLabel = computed(() => {
 }
 
 .icon {
-  font-size: clamp(32px, 5vw, 60px);
-  margin-bottom: 10px;
+  width: clamp(56px, 6vw, 84px);
+  height: clamp(56px, 6vw, 84px);
+  margin-bottom: 6px;
 }
 
 .temperature {
-  font-size: clamp(28px, 4vw, 48px);
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.4vw, 56px);
   font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.temperature span {
+  font-size: 0.45em;
+  font-weight: 600;
+  vertical-align: top;
+  margin-left: 2px;
+  opacity: 0.85;
 }
 
 .details {
@@ -95,12 +111,15 @@ const weatherLabel = computed(() => {
   opacity: 0.85;
 }
 
-.state-image img {
-  width: clamp(100px, 12vw, 160px);
-  height: clamp(100px, 12vw, 160px);
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+.state-image {
+  width: clamp(110px, 13vw, 170px);
+  height: clamp(110px, 13vw, 170px);
+  flex-shrink: 0;
+  transition: transform 0.4s ease;
+}
+
+.weather-card:hover .state-image {
+  transform: scale(1.04) rotate(-3deg);
 }
 
 @media (max-width: 640px) {

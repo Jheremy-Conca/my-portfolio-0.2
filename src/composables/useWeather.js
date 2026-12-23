@@ -1,15 +1,15 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const API_URL =
-  'https://api.open-meteo.com/v1/forecast?latitude=-11.88&longitude=-77.02&current=temperature_2m,wind_speed_10m'
-
-const FALLBACK_IMAGE = '/manana.png'
+  'https://api.open-meteo.com/v1/forecast?latitude=-11.88&longitude=-77.02&current=temperature_2m,wind_speed_10m,weather_code,is_day'
 
 export function useWeather() {
   const temperature = ref(null)
   const localTime = ref('')
-  const weatherIcon = ref('❓')
-  const stateImage = ref(FALLBACK_IMAGE)
+  // Tipo de cielo para el ícono animado: sol, luna, nublado, lluvia...
+  const weatherKind = ref('loading')
+  // madrugada | amanecer | manana | mediodia | tarde | anochecer | noche
+  const period = ref('manana')
 
   let timeTimer = null
 
@@ -22,27 +22,35 @@ export function useWeather() {
     })
   }
 
-  const setWeatherIcon = () => {
-    if (temperature.value == null) return
-    if (temperature.value < 10) weatherIcon.value = '🥶'
-    else if (temperature.value < 25) weatherIcon.value = '🌤️'
-    else weatherIcon.value = '🔥'
+  // Códigos WMO de Open-Meteo → tipo de ícono
+  const setWeatherKind = (code, isDay) => {
+    const dia = isDay !== 0
+    if (code === 0) weatherKind.value = dia ? 'sun' : 'moon'
+    else if (code === 1 || code === 2)
+      weatherKind.value = dia ? 'partly-day' : 'partly-night'
+    else if (code === 45 || code === 48) weatherKind.value = 'fog'
+    else if (code >= 95) weatherKind.value = 'storm'
+    else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82))
+      weatherKind.value = 'rain'
+    else weatherKind.value = 'cloud'
   }
 
-  const setStateImage = () => {
-    const hour = new Date().getHours()
-    if (hour < 4) stateImage.value = '/madrugada.png'
-    else if (hour < 6) stateImage.value = '/amanecer.png'
-    else if (hour < 12) stateImage.value = '/manana.png'
-    else if (hour < 15) stateImage.value = '/mediodia.png'
-    else if (hour < 18) stateImage.value = '/tarde.png'
-    else if (hour < 19) stateImage.value = '/anochecer.png'
-    else stateImage.value = '/noche.png'
-  }
-
-  // Si la imagen de estado no carga, caemos a una conocida.
-  const useFallback = () => {
-    if (stateImage.value !== FALLBACK_IMAGE) stateImage.value = FALLBACK_IMAGE
+  // Momento del día según la hora de Lima (no la del visitante)
+  const setPeriod = () => {
+    const hour = Number(
+      new Date().toLocaleString('en-US', {
+        timeZone: 'America/Lima',
+        hour: 'numeric',
+        hour12: false,
+      }),
+    ) % 24
+    if (hour < 5) period.value = 'madrugada'
+    else if (hour < 7) period.value = 'amanecer'
+    else if (hour < 12) period.value = 'manana'
+    else if (hour < 15) period.value = 'mediodia'
+    else if (hour < 18) period.value = 'tarde'
+    else if (hour < 19) period.value = 'anochecer'
+    else period.value = 'noche'
   }
 
   const fetchWeather = async () => {
@@ -52,8 +60,7 @@ export function useWeather() {
       const data = await res.json()
       temperature.value = data.current.temperature_2m
       updateTime()
-      setWeatherIcon()
-      setStateImage()
+      setWeatherKind(data.current.weather_code, data.current.is_day)
     } catch (error) {
       console.error('Error al obtener datos del clima:', error)
     }
@@ -62,7 +69,11 @@ export function useWeather() {
   onMounted(() => {
     fetchWeather()
     updateTime()
-    timeTimer = setInterval(updateTime, 60000)
+    setPeriod()
+    timeTimer = setInterval(() => {
+      updateTime()
+      setPeriod()
+    }, 60000)
   })
 
   onUnmounted(() => {
@@ -75,9 +86,8 @@ export function useWeather() {
   return {
     temperature,
     localTime,
-    weatherIcon,
-    stateImage,
+    weatherKind,
+    period,
     fetchWeather,
-    useFallback,
   }
 }
