@@ -1,44 +1,16 @@
 <template>
   <BaseCard class="ig-card">
-    <a
+    <SocialTile
+      icon="instagram"
+      tile-bg="radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)"
       href="https://www.instagram.com/jheremyxv/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="ig-card__open"
-      aria-label="Abrir Instagram (nueva pestaña)"
-    >
-      <Icon icon="mdi:open-in-new" color="#cccccc" width="20" />
-    </a>
-    <a
-      href="https://www.instagram.com/jheremyxv/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Instagram de Jheremy"
-    >
-      <Icon icon="mdi:instagram" color="white" width="80" height="80" />
-    </a>
+      title="Instagram"
+      handle="@jheremyxv"
+    />
   </BaseCard>
 </template>
 
 <script setup>
-import { Icon } from '@iconify/vue'
 import BaseCard from '../ui/BaseCard.vue'
+import SocialTile from '../ui/SocialTile.vue'
 </script>
-
-<style scoped>
-.ig-card {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-}
-
-.ig-card__open {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 10;
-}
-</style>

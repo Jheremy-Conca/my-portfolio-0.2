@@ -85,6 +85,7 @@ const dictionary = {
     weatherCold: 'Frío',
 
     // Discord
+    emailTitle: 'Escríbeme',
     discordTitle: 'Discord',
     discordLoading: 'Cargando estado...',
     discordOnline: 'En línea',
@@ -167,6 +168,7 @@ const dictionary = {
     weatherMild: 'Mild',
     weatherCold: 'Cold',
 
+    emailTitle: 'Write me',
     discordTitle: 'Discord',
     discordLoading: 'Loading status...',
     discordOnline: 'Online',

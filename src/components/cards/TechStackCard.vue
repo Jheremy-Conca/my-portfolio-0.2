@@ -1,19 +1,25 @@
 <template>
   <BaseCard bg="#5f3e2f" class="tech-card" role="list" aria-label="Tecnologías">
-    <Icon
+    <span
       v-for="tech in techIcons"
-      :key="tech.icon"
-      :icon="tech.icon"
+      :key="tech.name"
+      class="tech-tile"
       :title="tech.title"
       role="listitem"
-    />
+      :aria-label="tech.title"
+    >
+      <BrandIcon :name="tech.name" :color="!monochrome.includes(tech.name)" />
+    </span>
   </BaseCard>
 </template>
 
 <script setup>
-import { Icon } from '@iconify/vue'
+import BrandIcon from '../ui/BrandIcon.vue'
 import BaseCard from '../ui/BaseCard.vue'
 import { techIcons } from '../../constants/techIcons.js'
+
+// Marcas cuyo color oficial es negro: en fondo oscuro van en blanco
+const monochrome = ['express', 'prisma', 'nuxt', 'java']
 </script>
 
 <style scoped>
@@ -35,14 +41,26 @@ import { techIcons } from '../../constants/techIcons.js'
   display: none;
 }
 
-.tech-card :deep(svg) {
-  width: 36px;
-  height: 36px;
-  color: white;
-  transition: transform 0.2s ease;
+.tech-tile {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 6px 14px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #1f2937;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.tech-card :deep(svg:hover) {
-  transform: scale(1.2);
+.tech-tile:hover {
+  transform: translateY(-3px) scale(1.12) rotate(-4deg);
+}
+
+.tech-tile svg {
+  width: 28px;
+  height: 28px;
 }
 </style>
