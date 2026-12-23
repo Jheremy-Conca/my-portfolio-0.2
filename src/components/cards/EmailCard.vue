@@ -1,5 +1,5 @@
 <template>
-  <BaseCard tint="45, 212, 191" class="email-card">
+  <BaseCard bg="#0a947d" class="email-card">
     <a
       href="mailto:concajheremy@gmail.com"
       class="email-link"

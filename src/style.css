@@ -10,7 +10,7 @@
    (ver composables/useTheme.js).
    ============================================================ */
 :root {
-  --bg-color: #050908;
+  --bg-color: #0a030f;
 
   /* Tipografía del proyecto:
      - display: Space Grotesk (geométrica, técnica) para títulos y números grandes
@@ -22,16 +22,16 @@
 
   --radius: 0.75rem;
 
-  --background: #050908;
+  --background: #0a030f;
   --foreground: #ffffff;
 
-  --card: #0f1715;
+  --card: rgba(117, 82, 161, 0.534);
   --card-foreground: #ffffff;
 
-  --popover: #0f1715;
+  --popover: #17111f;
   --popover-foreground: #ffffff;
 
-  --primary: #5eead4;
+  --primary: #7c5cff;
   --primary-foreground: #0a080e;
 
   --secondary: rgba(255, 255, 255, 0.08);
@@ -43,9 +43,9 @@
   --muted: rgba(255, 255, 255, 0.06);
   --muted-foreground: rgba(255, 255, 255, 0.6);
 
-  --border: rgba(94, 234, 212, 0.16);
+  --border: rgba(255, 255, 255, 0.12);
   --input: rgba(255, 255, 255, 0.12);
-  --ring: #5eead4;
+  --ring: #7c5cff;
 }
 
 @theme inline {

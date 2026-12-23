@@ -82,7 +82,7 @@ const nextLang = computed(() => (locale.value === 'es' ? 'EN' : 'ES'))
   gap: 0.5rem;
   padding: 0.35rem;
   border-radius: 999px;
-  background: rgba(5, 12, 11, 0.6);
+  background: rgba(10, 6, 15, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
 }

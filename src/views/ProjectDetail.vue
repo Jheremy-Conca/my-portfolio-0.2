@@ -244,15 +244,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
   font-weight: 600;
   padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(45, 212, 191, 0.14);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .case__dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2dd4bf;
-  box-shadow: 0 0 6px #2dd4bf;
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
 }
 
 .case__title {
@@ -264,7 +264,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 .case__client {
   margin: 0 0 14px;
   font-weight: 600;
-  color: #5eead4;
+  color: #e9d5ff;
 }
 
 .case__summary {
@@ -288,7 +288,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
   display: block;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 30px rgba(10, 3, 15, 0.55);
 }
 
 .case__chips {
@@ -369,7 +369,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 }
 
 .case__list li::marker {
-  color: #5eead4;
+  color: #c4b5fd;
 }
 
 .case__grid {
@@ -403,7 +403,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 .case__box-icon {
   width: 28px;
   height: 28px;
-  color: #5eead4;
+  color: #e9d5ff;
   margin-bottom: 8px;
 }
 
@@ -418,7 +418,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid #2dd4bf;
+  border-left: 3px solid #a78bfa;
 }
 
 .case__challenge p {
@@ -433,7 +433,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 }
 
 .case__challenge strong {
-  color: #5eead4;
+  color: #e9d5ff;
 }
 
 .case__gallery {

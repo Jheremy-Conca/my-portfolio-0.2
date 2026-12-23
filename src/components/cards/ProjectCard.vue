@@ -97,7 +97,7 @@ const props = defineProps({
   caseStudyUrl: { type: String, default: '' },
   caseRoute: { type: String, default: '' },
   stack: { type: Array, default: () => [] },
-  accentColor: { type: String, default: '#2dd4bf' },
+  accentColor: { type: String, default: '#7c5cff' },
 })
 
 const normalizedRepos = computed(() => {
@@ -109,8 +109,8 @@ const normalizedRepos = computed(() => {
 
 <style scoped>
 .project-card {
-  --accent: #2dd4bf;
-  background: #0f1715;
+  --accent: #7c5cff;
+  background: #141018;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 18px;
   overflow: hidden;
@@ -133,7 +133,7 @@ const normalizedRepos = computed(() => {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--accent) 0%, #0a100f 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, #0d0b12 100%);
 }
 
 .project-card__image {

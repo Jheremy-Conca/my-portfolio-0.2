@@ -88,7 +88,7 @@ const filteredProjects = computed(() => {
 <style scoped>
 .projects-view {
   min-height: 100vh;
-  background: #050908;
+  background: #0a080e;
   color: #fff;
   padding: 2.5rem 1.5rem 4rem;
   max-width: 1100px;
@@ -149,8 +149,8 @@ const filteredProjects = computed(() => {
 }
 
 .filter-chip--active {
-  background: #2dd4bf;
-  border-color: #2dd4bf;
+  background: #7c5cff;
+  border-color: #7c5cff;
   color: #0a080e;
 }
 

@@ -1,5 +1,5 @@
 <template>
-  <BaseCard tint="56, 189, 248" class="linkedin-card">
+  <BaseCard bg="rgba(38, 61, 122, 0.774)" class="linkedin-card">
     <h1>in</h1>
     <a
       href="https://www.linkedin.com/in/jheremy-william-conca-51aab7344/"

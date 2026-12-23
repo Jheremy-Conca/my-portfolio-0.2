@@ -1,5 +1,5 @@
 <template>
-  <BaseCard tint="244, 114, 182" class="ig-card">
+  <BaseCard class="ig-card">
     <a
       href="https://www.instagram.com/jheremyxv/"
       target="_blank"

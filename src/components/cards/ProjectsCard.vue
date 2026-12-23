@@ -1,6 +1,6 @@
 <template>
   <BaseCard
-    bg="linear-gradient(rgba(10, 30, 27, 0.82), rgba(15, 23, 21, 0.88)),
+    bg="linear-gradient(rgba(59, 37, 80, 0.7), rgba(63, 32, 92, 0.7)),
         url('https://media.baamboozle.com/uploads/images/1249040/be8c486e-ae96-4d06-abb7-55f3d94b2b7e.gif') no-repeat center center/cover"
     class="projects-card"
   >
