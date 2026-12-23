@@ -36,7 +36,7 @@
       </div>
 
       <div class="featured-card__shot">
-        <img :src="caso.cover" :alt="caso.title" loading="lazy" />
+        <img :src="portada" :alt="caso.title" loading="lazy" />
       </div>
     </BaseCard>
   </router-link>
@@ -48,6 +48,7 @@ import { Icon } from '@iconify/vue'
 import BaseCard from '../ui/BaseCard.vue'
 import { useLocale } from '../../composables/useLocale'
 import caso from '../../data/casos/sistema-de-gestion'
+import portada from '../../assets/projects/chemical/chemical.png'
 
 const { t, locale } = useLocale()
 const texto = computed(() => caso[locale.value] ?? caso.es)
@@ -122,16 +123,16 @@ const texto = computed(() => caso[locale.value] ?? caso.es)
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
 }
 
 .featured-card__dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 6px #4ade80;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px #2dd4bf;
 }
 
 .featured-card__title {
@@ -146,14 +147,14 @@ const texto = computed(() => caso[locale.value] ?? caso.es)
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
-  color: #e9d5ff;
+  color: #5eead4;
 }
 
 .featured-card__desc {
   margin: 0;
   font-size: clamp(15px, 1.4vw, 17px);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .featured-card__stack {
@@ -167,8 +168,8 @@ const texto = computed(() => caso[locale.value] ?? caso.es)
   font-weight: 600;
   padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .featured-card__also {
@@ -191,12 +192,11 @@ const texto = computed(() => caso[locale.value] ?? caso.es)
 
 .featured-card__shot img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
+  height: auto;
+  object-fit: contain;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 12px 30px rgba(10, 3, 15, 0.55);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  box-shadow: 0 10px 34px -8px rgba(45, 212, 191, 0.55);
   transition: transform 0.4s ease;
 }
 

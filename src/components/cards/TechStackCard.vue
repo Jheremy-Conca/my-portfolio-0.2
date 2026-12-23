@@ -1,5 +1,5 @@
 <template>
-  <BaseCard bg="#5f3e2f" class="tech-card" role="list" aria-label="Tecnologías">
+  <BaseCard class="tech-card" role="list" aria-label="Tecnologías">
     <Icon
       v-for="tech in techIcons"
       :key="tech.icon"

@@ -46,7 +46,7 @@ export const projects = [
       'Puppeteer',
       'PowerShell/GDI+',
     ],
-    accentColor: '#7552a1',
+    accentColor: '#0d9488',
     // Página con el proyecto completo (views/ProjectDetail.vue).
     caseRoute: '/projects/sistema-de-gestion',
   },
@@ -173,7 +173,7 @@ export const projects = [
       'PostgreSQL',
       'JWT',
     ],
-    accentColor: '#7c5cff',
+    accentColor: '#0d9488',
   },
   {
     title: 'Sistema de Gestión Académica',

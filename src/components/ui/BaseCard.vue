@@ -8,7 +8,7 @@
 defineProps({
   bg: {
     type: String,
-    default: 'rgba(117, 82, 161, 0.534)',
+    default: '#0f1715',
   },
   hoverable: {
     type: Boolean,
@@ -25,17 +25,22 @@ defineProps({
   box-sizing: border-box;
   overflow: hidden;
   position: relative;
+  border: 1px solid rgba(94, 234, 212, 0.14);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .base-card.hoverable {
   transition:
     transform 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .base-card.hoverable:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  border-color: rgba(94, 234, 212, 0.35);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 0 24px -8px rgba(45, 212, 191, 0.45);
 }
 </style>

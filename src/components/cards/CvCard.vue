@@ -33,7 +33,7 @@ const { t } = useLocale()
   padding: 1rem 1.1rem;
   border-radius: 18px;
   text-decoration: none;
-  background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #0f1715 100%);
   color: #fff;
   transition:
     transform 0.2s ease,

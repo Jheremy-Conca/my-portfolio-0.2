@@ -1,5 +1,5 @@
 <template>
-  <BaseCard bg="rgb(206, 49, 49)" class="years-card">
+  <BaseCard class="years-card">
     <p class="label">{{ t.age }}</p>
     <h1 class="number">22</h1>
     <p class="label">{{ t.years }}</p>
