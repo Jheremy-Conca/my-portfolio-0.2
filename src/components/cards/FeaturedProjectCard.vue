@@ -106,6 +106,8 @@ const portada = computed(() =>
 }
 
 .featured-card__meta {
+  /* deja espacio para la flecha de la esquina */
+  padding-right: 40px;
   display: flex;
   align-items: center;
   gap: 10px;

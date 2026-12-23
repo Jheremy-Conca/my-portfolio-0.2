@@ -24,7 +24,8 @@ const { t } = useLocale()
 }
 
 .years-card h1 {
-  margin: -28px 0 -15px 0;
+  /* en em para que la separación escale con el número (en móvil es más chico) */
+  margin: -0.28em 0 -0.15em 0;
   font-size: clamp(60px, 8vw, 100px);
 }
 </style>

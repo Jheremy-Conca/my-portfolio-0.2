@@ -57,6 +57,13 @@ defineProps({
     flex-direction: column;
     text-align: center;
   }
+}
+
+/* En el celular la barra de controles flota sobre esta tarjeta: el saludo baja */
+@media (max-width: 640px) {
+  .about-card {
+    padding-top: 72px;
+  }
   .image-container img {
     max-width: 80%;
   }
