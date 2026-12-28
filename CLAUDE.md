@@ -108,7 +108,11 @@ Plain functions returning refs/computed. External APIs are called directly from 
   the registry tarball for the version reka-ui otherwise resolves (3.17.9) currently 404s.
   Remove it once upstream is fixed.
 - `package.json` `name` is `jheremyxv`.
-- `public/og-image.png` (1200×630) is the social preview; `index.html` references it with the
-  absolute `https://jheremydev.pages.dev/` URL, as Open Graph requires.
+- Social previews (1200×630): `public/og-image.jpg` for the site and `public/og/<slug>.jpg` for each
+  project page, generated with `node og/generar-og.mjs` from `og/paginas.mjs`. `index.html` references
+  them with absolute `https://jheremydev.pages.dev/` URLs, as Open Graph requires. Social bots don't run
+  JS, so the `paginasDeProyecto` plugin in `vite.config.js` writes `dist/projects/<slug>.html` (served by
+  Cloudflare Pages at `/projects/<slug>`) with that project's title, description, URL and image. When a
+  project page is added or its summary changes, update `og/paginas.mjs` and regenerate the images.
 - Assets by absolute path (e.g. `/senku.webp`, `/x.png`) resolve from `public/`;
   assets `import`ed in script resolve from `src/assets/` through Vite.
