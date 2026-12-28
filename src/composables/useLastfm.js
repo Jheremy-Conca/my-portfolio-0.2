@@ -20,12 +20,11 @@ export function useLastfm(pollIntervalMs = 15000) {
         return
       }
 
-      // 3. Cualquier otra respuesta de error (401, 500, etc.)
+      // 3. Cualquier otro error (500, servidor despertando...): se mantiene
+      // la canción que ya se mostraba en lugar de vaciar la tarjeta
       console.warn(`Error en la API: Código de estado ${res.status}`)
-      track.value = null
     } catch (err) {
-      console.error('Error de red al obtener el track:', err)
-      track.value = null
+      console.warn('Error de red al obtener el track:', err.message)
     }
   }
 

@@ -98,6 +98,8 @@ const dictionary = {
     discordDnd: 'No molestar',
     discordOffline: 'Desconectado',
     discordUnknown: 'Desconocido',
+    discordContact: 'Escríbeme por Discord',
+    discordAria: 'Abrir mi perfil de Discord',
 
     // Spotify / Last.fm
     spotifyLoading: 'Cargando última canción escuchada...',
@@ -186,6 +188,8 @@ const dictionary = {
     discordDnd: 'Do not disturb',
     discordOffline: 'Offline',
     discordUnknown: 'Unknown',
+    discordContact: 'Message me on Discord',
+    discordAria: 'Open my Discord profile',
 
     spotifyLoading: 'Loading last played track...',
     spotifyNowPlaying: 'Now playing',

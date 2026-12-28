@@ -4,15 +4,22 @@
     class="discord-card"
     :class="statusClass"
   >
-    <div class="discord-content">
+    <a
+      :href="profileUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="discord-content"
+      :aria-label="t.discordAria"
+    >
       <Icon icon="mdi:discord" class="discord-icon" />
       <h3 class="discord-title">{{ t.discordTitle }}</h3>
       <p class="discord-status-text">
         <template v-if="presence === null">{{ t.discordLoading }}</template>
         <template v-else>{{ presenceMessage }}</template>
       </p>
-      <span class="status-indicator"></span>
-    </div>
+      <!-- Sin estado real no se muestra el punto de color -->
+      <span v-if="presence !== 'unavailable'" class="status-indicator"></span>
+    </a>
   </BaseCard>
 </template>
 
@@ -23,7 +30,7 @@ import { Icon } from '@iconify/vue'
 import { useDiscord } from '../../composables/useDiscord'
 import { useLocale } from '../../composables/useLocale'
 
-const { presence, fetchDiscordStatus, statusClass } = useDiscord()
+const { presence, profileUrl, fetchDiscordStatus, statusClass } = useDiscord()
 const { t } = useLocale()
 
 const presenceMessage = computed(() => {
@@ -36,6 +43,8 @@ const presenceMessage = computed(() => {
       return t.value.discordDnd
     case 'offline':
       return t.value.discordOffline
+    case 'unavailable':
+      return t.value.discordContact
     default:
       return t.value.discordUnknown
   }
@@ -63,6 +72,7 @@ onUnmounted(() => clearInterval(intervalId))
   text-align: center;
   padding: 24px;
   color: white;
+  text-decoration: none;
   display: flex;
   flex-direction: column;
   align-items: center;
