@@ -96,6 +96,6 @@ Plain functions returning refs/computed. External APIs are called directly from 
   Remove it once upstream is fixed.
 - `package.json` `name` is `jheremyxv`.
 - `public/og-image.png` (1200×630) is the social preview; `index.html` references it with the
-  absolute `https://jheremydev.netlify.app/` URL, as Open Graph requires.
+  absolute `https://jheremydev.pages.dev/` URL, as Open Graph requires.
 - Assets by absolute path (e.g. `/madrugada.png`, `/senku.png`) resolve from `public/`;
   assets `import`ed in script resolve from `src/assets/` through Vite.

@@ -1,6 +1,6 @@
 // Actualiza título, descripción, URL canónica y Open Graph de la página.
 // La app es una SPA, así que cada ruta llama a esto al mostrarse.
-export const SITE_URL = 'https://jheremydev.netlify.app'
+export const SITE_URL = 'https://jheremydev.pages.dev'
 
 function setMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`)

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jheremydev.netlify.app/sitemap.xml
+Sitemap: https://jheremydev.pages.dev/sitemap.xml
