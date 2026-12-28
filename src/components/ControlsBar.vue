@@ -100,8 +100,10 @@ const nextLang = computed(() => (locale.value === 'es' ? 'EN' : 'ES'))
 </template>
 
 <style scoped>
+/* absolute (no fixed): se queda en la primera tarjeta y no flota encima de las
+   demás al hacer scroll */
 .controls-bar {
-  position: fixed;
+  position: absolute;
   top: 1rem;
   /* Alineada por dentro del borde derecho de las tarjetas (la grilla mide
      1200px con 20px de margen), para que no sobresalga de ellas */
