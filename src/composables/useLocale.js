@@ -119,6 +119,15 @@ const dictionary = {
     langAria: 'Cambiar a inglés',
 
     // Navegación / 404
+    // SEO: título y descripción de cada página
+    seoHomeTitle: 'Jheremy Conca — Desarrollador Full Stack en Lima, Perú',
+    seoHomeDesc:
+      'Portafolio de Jheremy Conca, desarrollador full stack en Lima, Perú. Sistemas en producción con NestJS, Nuxt, TypeScript y Supabase: etiquetado industrial, cobranza a cuotas y pedidos por QR.',
+    seoProjectsTitle: 'Proyectos — Jheremy Conca',
+    seoProjectsDesc:
+      'Proyectos de Jheremy Conca: sistemas en producción, SaaS, ecommerce y experimentos con NestJS, Nuxt, Vue, Supabase y TypeScript.',
+    seoNotFoundTitle: 'Página no encontrada — Jheremy Conca',
+
     backHome: '← Volver al inicio',
     notFoundTitle: 'Esta ruta no existe',
     notFoundDesc:
@@ -203,6 +212,15 @@ const dictionary = {
 
     langHint: 'Switch to Spanish',
     langAria: 'Switch to Spanish',
+
+    // SEO: title and description of each page
+    seoHomeTitle: 'Jheremy Conca — Full Stack Developer in Lima, Peru',
+    seoHomeDesc:
+      'Portfolio of Jheremy Conca, a full stack developer in Lima, Peru. Production systems built with NestJS, Nuxt, TypeScript and Supabase: industrial labeling, installment collections and QR ordering.',
+    seoProjectsTitle: 'Projects — Jheremy Conca',
+    seoProjectsDesc:
+      'Projects by Jheremy Conca: production systems, SaaS, ecommerce and experiments with NestJS, Nuxt, Vue, Supabase and TypeScript.',
+    seoNotFoundTitle: 'Page not found — Jheremy Conca',
 
     backHome: '← Back to home',
     notFoundTitle: "This route doesn't exist",

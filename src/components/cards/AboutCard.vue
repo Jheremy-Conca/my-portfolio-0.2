@@ -1,7 +1,7 @@
 <template>
   <BaseCard class="about-card">
     <div class="text-container">
-      <h2>{{ titulo }}</h2>
+      <h1>{{ titulo }}</h1>
       <p>{{ descripcion }}</p>
     </div>
 
@@ -35,7 +35,7 @@ defineProps({
   justify-content: center;
 }
 
-.text-container h2 {
+.text-container h1 {
   margin-bottom: 10px;
 }
 

@@ -16,7 +16,7 @@ export const projects = [
   {
     title: 'Sistema de Gestión — Excellence Chemical S.A.C.',
     description:
-      'Sistema en producción para Excellence Chemical S.A.C.: etiquetado de insumos con QR, documentación ISO y KPIs, pedidos, cotizaciones y gestión de usuarios. API REST (NestJS + Prisma + PostgreSQL), panel administrativo (Nuxt/Vue) y un agente de impresión standalone que controla una impresora térmica Epson vía PowerShell/GDI+. Incluye etiquetas con rombo de seguridad NFPA 704, permisos granulares por rol y una cola de trabajos por polling para imprimir desde una laptop remota sin exponer puertos.',
+      'Sistema en producción para una empresa química: etiquetado de insumos con QR, documentación ISO, KPIs, pedidos y cotizaciones. API en NestJS, panel en Nuxt y un agente que imprime en una impresora térmica.',
     image: etiquetadoImg,
     repos: [
       {
@@ -120,7 +120,7 @@ export const projects = [
   {
     title: 'Reservafy — SaaS de Reservas Online',
     description:
-      'SaaS multi-tenant de reservas de citas para negocios de servicios (spas, consultorios, peluquerías). Página pública de reserva sin necesidad de cuenta con cálculo de horarios disponibles, panel de administrador con dashboard y calendario, y pagos vía MercadoPago (Yape incluido) más un flujo manual de respaldo para Plin. Auth con JWT (access token + refresh en cookie httpOnly) y aislamiento de datos por negocio.',
+      'SaaS de reservas de citas para spas, consultorios y peluquerías. Los clientes reservan sin crear cuenta y pagan con MercadoPago o Yape; el negocio gestiona todo desde un panel con calendario.',
     image: reservafyImg,
     demoUrl: 'https://frontend-xi-cyan-95.vercel.app',
     repoUrl: 'https://github.com/Jheremy-Conca/reservafy',
@@ -140,7 +140,7 @@ export const projects = [
   {
     title: 'Ecommerce — Tienda + Panel de Administrador',
     description:
-      'Ecommerce Full Stack con catálogo, carrito, checkout con pago real (Stripe) y generación automática de boleta en PDF. Incluye panel de administrador completo: dashboard con gráficos (sparkline, barras, donut, todo en SVG/CSS puro sin librerías), gestión de productos con carrusel de imágenes, categorías y pedidos, todo conectado a la API real.',
+      'Tienda online con carrito, pago real con Stripe y boleta en PDF automática. Incluye un panel de administrador con gráficos hechos en SVG puro, gestión de productos, categorías y pedidos.',
     image: ecommerceImg,
     demoUrl: 'https://ecommerce-seven-theta-17.vercel.app',
     repoUrl: 'https://github.com/Jheremy-Conca/ECOMMERCE',
@@ -205,7 +205,7 @@ export const projects = [
   {
     title: 'Sistema de Gestión Clínica Ambulatoria',
     description:
-      'Aplicación de escritorio en Java (Swing) para la gestión integral de una clínica ambulatoria: registro de pacientes, médicos y consultorios, agendamiento de citas médicas, diagnósticos y generación de comprobantes de pago (boletas/facturas) en PDF. Arquitectura MVC con DAOs, persistencia en MySQL y aplicación de los cuatro pilares de la POO.',
+      'Aplicación de escritorio en Java (Swing) para una clínica: pacientes, médicos, citas, diagnósticos y comprobantes de pago en PDF. Arquitectura MVC con DAOs y base de datos MySQL.',
     image: clinicaAmbulatoriaImg,
     demoUrl: '',
     repoUrl: 'https://github.com/Jheremy-Conca/PROJECT-POO-CLINICA-INNOVACION',
@@ -234,7 +234,7 @@ export const projects = [
   {
     title: 'Cercaya',
     description:
-      'Plataforma de lugares y reseñas con búsqueda geoespacial: permite registrar lugares, calificarlos con reseñas y fotos, y encontrar los más cercanos según tu ubicación usando PostGIS. Incluye autenticación JWT, subida de imágenes a Cloudinary y mapa interactivo con Leaflet.',
+      'Plataforma de lugares y reseñas: registra lugares, califícalos con fotos y encuentra los más cercanos a tu ubicación con PostGIS. Mapa interactivo con Leaflet e imágenes en Cloudinary.',
     image: cercayaImg,
     demoUrl: 'https://cercaya.netlify.app',
     repoUrl: 'https://github.com/Jheremy-Conca/cercaya',

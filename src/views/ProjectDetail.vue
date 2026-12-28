@@ -173,12 +173,13 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { useLocale } from '../composables/useLocale'
 import { useTheme } from '../composables/useTheme'
 import NotFoundView from './NotFoundView.vue'
+import { setSeo } from '../lib/seo'
 import sistemaDeGestion from '../data/casos/sistema-de-gestion'
 
 const casos = { [sistemaDeGestion.slug]: sistemaDeGestion }
@@ -195,6 +196,25 @@ const portada = computed(() =>
     : caso.value?.cover,
 )
 const texto = computed(() => caso.value?.[locale.value] ?? caso.value?.es)
+
+// Título y descripción de la pestaña y de los buscadores.
+watch(
+  [caso, locale],
+  () => {
+    const lang = locale.value
+    if (!caso.value) {
+      setSeo({ title: t.value.seoNotFoundTitle, path: route.path, lang, noindex: true })
+      return
+    }
+    setSeo({
+      title: `${caso.value.title} — ${caso.value.client} | Jheremy Conca`,
+      description: texto.value.summary,
+      path: `/projects/${caso.value.slug}`,
+      lang,
+    })
+  },
+  { immediate: true },
+)
 
 const visor = ref(null)
 const abrir = (src, caption) => {

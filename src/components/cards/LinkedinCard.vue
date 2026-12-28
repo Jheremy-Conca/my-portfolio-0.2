@@ -1,6 +1,6 @@
 <template>
   <BaseCard bg="rgba(38, 61, 122, 0.774)" class="linkedin-card">
-    <h1>in</h1>
+    <p class="linkedin-logo" aria-hidden="true">in</p>
     <a
       href="https://www.linkedin.com/in/jheremy-william-conca-51aab7344/"
       target="_blank"
@@ -29,7 +29,7 @@ import BaseCard from '../ui/BaseCard.vue'
   font-family: var(--font-display);
 }
 
-.linkedin-card h1 {
+.linkedin-card .linkedin-logo {
   font-size: clamp(60px, 8vw, 100px);
   margin: 0;
 }

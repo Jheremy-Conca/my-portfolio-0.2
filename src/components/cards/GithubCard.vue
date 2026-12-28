@@ -19,7 +19,7 @@
     </div>
 
     <div class="github-text">
-      <h1>{{ t.githubTitle }}</h1>
+      <h2>{{ t.githubTitle }}</h2>
       <span>{{ t.githubDesc }}</span>
     </div>
   </BaseCard>
@@ -81,7 +81,7 @@ const { t } = useLocale()
   z-index: 2;
 }
 
-.github-text h1 {
+.github-text h2 {
   margin: 0;
   font-size: 1.8rem;
 }

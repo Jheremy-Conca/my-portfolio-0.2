@@ -6,7 +6,7 @@
         url('https://media.baamboozle.com/uploads/images/1249040/be8c486e-ae96-4d06-abb7-55f3d94b2b7e.gif') no-repeat center center/cover"
     class="projects-card"
   >
-    <h1>{{ t.projectsTitle }}</h1>
+    <h2>{{ t.projectsTitle }}</h2>
     <p>{{ t.projectsDesc }}</p>
     <router-link
       to="/projects"
@@ -36,7 +36,7 @@ const { t } = useLocale()
   text-align: left;
 }
 
-.projects-card h1 {
+.projects-card h2 {
   margin: 0 0 10px 0;
 }
 

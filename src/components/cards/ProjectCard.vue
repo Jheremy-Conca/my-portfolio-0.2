@@ -228,7 +228,7 @@ const normalizedRepos = computed(() => {
   font-size: 0.85rem;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.65);
-  max-height: calc(1.4em * 4); /* ~4 líneas visibles antes de hacer scroll */
+  max-height: calc(1.4em * 6); /* ~6 líneas visibles antes de hacer scroll */
   overflow-y: auto;
   padding-right: 8px;
 }
