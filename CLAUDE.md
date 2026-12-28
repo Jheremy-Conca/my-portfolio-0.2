@@ -74,7 +74,7 @@ Plain functions returning refs/computed. External APIs are called directly from 
   is the swatch list. This is the **only** place that mutates the global background — cards
   must not touch `document.body.style`.
 - `useWeather.js` — Open-Meteo weather for a hardcoded Lima lat/long; also drives the
-  time-of-day image from `public/*.png`. Clears its clock interval on unmount. (Replaced the
+  time-of-day `period` that `SkyScene.vue` draws as SVG. Clears its clock interval on unmount. (Replaced the
   old `useWeatherChat.js`, which had a half-implemented chatbot.)
 - `useDiscord.js` — Discord presence via `api.lanyard.rest` (hardcoded user ID). Returns raw
   `presence`; the human-readable label is translated in `DiscordCard.vue` via `t`.
@@ -99,5 +99,5 @@ Plain functions returning refs/computed. External APIs are called directly from 
 - `package.json` `name` is `jheremyxv`.
 - `public/og-image.png` (1200×630) is the social preview; `index.html` references it with the
   absolute `https://jheremydev.pages.dev/` URL, as Open Graph requires.
-- Assets by absolute path (e.g. `/madrugada.png`, `/senku.png`) resolve from `public/`;
+- Assets by absolute path (e.g. `/senku.webp`, `/x.png`) resolve from `public/`;
   assets `import`ed in script resolve from `src/assets/` through Vite.

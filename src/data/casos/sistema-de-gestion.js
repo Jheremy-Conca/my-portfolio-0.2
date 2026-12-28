@@ -2,7 +2,7 @@
 // Lo muestra la vista /projects/sistema-de-gestion (views/ProjectDetail.vue).
 // Las capturas usan datos de ejemplo.
 import inicio from '../../assets/projects/chemical/caso/inicio.webp'
-import inicioOscuro from '../../assets/projects/chemical/chemical.png'
+import inicioOscuro from '../../assets/projects/chemical/chemical.webp'
 import login from '../../assets/projects/chemical/caso/login.webp'
 import lotes from '../../assets/projects/chemical/caso/lotes.webp'
 import generarEtiqueta from '../../assets/projects/chemical/caso/generar-etiqueta.webp'

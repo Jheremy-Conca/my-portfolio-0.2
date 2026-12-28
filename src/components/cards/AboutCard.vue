@@ -6,7 +6,13 @@
     </div>
 
     <div class="image-container">
-      <img src="/senku.png" alt="Senku" />
+      <img
+        src="/senku.webp"
+        alt="Senku"
+        width="700"
+        height="906"
+        fetchpriority="high"
+      />
     </div>
   </BaseCard>
 </template>
