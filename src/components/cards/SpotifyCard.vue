@@ -1,6 +1,11 @@
 <template>
   <!-- Loading -->
-  <BaseCard v-if="isLoading" bg="#121212" keep-bg class="spotify-card state-card">
+  <BaseCard
+    v-if="isLoading"
+    bg="#121212"
+    keep-bg
+    class="spotify-card state-card"
+  >
     <div class="loader-content">
       <Icon icon="mdi:spotify" class="spotify-icon spin" />
       <div class="loader">{{ t.spotifyLoading }}</div>
@@ -8,12 +13,7 @@
   </BaseCard>
 
   <!-- Con track -->
-  <BaseCard
-    v-else-if="track"
-    :bg="cardBg"
-    keep-bg
-    class="spotify-card"
-  >
+  <BaseCard v-else-if="track" :bg="cardBg" keep-bg class="spotify-card">
     <Icon icon="mdi:spotify" class="spotify-icon" />
 
     <div class="overlay">
@@ -64,13 +64,9 @@ import { useLanyard } from '../../composables/useLanyard'
 import { useLocale } from '../../composables/useLocale'
 
 const { t } = useLocale()
-// Dos fuentes: Discord (vía Lanyard) sabe al instante qué suena en Spotify;
-// cuando no suena nada, se muestra la última canción guardada en ListenBrainz.
-const {
-  track: savedTrack,
-  fetchTrack,
-  startPolling,
-} = useLastfm()
+// Dos fuentes: Discord (vía Lanyard) avisa al instante cuando está abierto, y la API
+// (Spotify, con ListenBrainz de respaldo) se consulta cada 10 s aunque Discord esté cerrado.
+const { track: savedTrack, fetchTrack, startPolling } = useLastfm(10000)
 const { data: lanyard, start: startLanyard } = useLanyard()
 
 const liveTrack = computed(() => {
@@ -89,10 +85,22 @@ const liveTrack = computed(() => {
 // más nueva que la que tenga ListenBrainz (que se actualiza con retraso)
 const lastLive = ref(null)
 watch(liveTrack, (live) => {
-  if (live) lastLive.value = { ...live, isNowPlaying: false }
+  if (live)
+    lastLive.value = { ...live, isNowPlaying: false, seenAt: Date.now() }
 })
 
-const track = computed(() => liveTrack.value || lastLive.value || savedTrack.value)
+// Prioridad: Discord en vivo > la API diciendo "sonando ahora" > la más reciente entre
+// la última vista en Discord y la última que devolvió la API
+const track = computed(() => {
+  if (liveTrack.value) return liveTrack.value
+  const saved = savedTrack.value
+  if (saved?.isNowPlaying) return saved
+  const live = lastLive.value
+  if (!live) return saved
+  if (!saved) return live
+  const savedAt = saved.playedAt ? Date.parse(saved.playedAt) : 0
+  return savedAt > live.seenAt ? saved : live
+})
 const trackName = computed(() => track.value?.name || '')
 const artistNames = computed(() => track.value?.artist || '')
 const albumImage = computed(() => track.value?.image || null)
