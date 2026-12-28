@@ -103,7 +103,9 @@ const nextLang = computed(() => (locale.value === 'es' ? 'EN' : 'ES'))
 .controls-bar {
   position: fixed;
   top: 1rem;
-  right: 1rem;
+  /* Alineada por dentro del borde derecho de las tarjetas (la grilla mide
+     1200px con 20px de margen), para que no sobresalga de ellas */
+  right: max(1.75rem, calc((100vw - 1200px) / 2 + 1.75rem));
   z-index: 50;
   display: flex;
   align-items: center;
@@ -142,8 +144,8 @@ const nextLang = computed(() => (locale.value === 'es' ? 'EN' : 'ES'))
 
 @media (max-width: 640px) {
   .controls-bar {
-    top: 0.6rem;
-    right: 0.6rem;
+    top: 0.9rem;
+    right: 1.6rem;
   }
 }
 .controls-bar__mode {
