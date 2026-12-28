@@ -68,11 +68,12 @@ export const projects = [
     ],
     stack: ['Nuxt 4', 'PWA', 'Hono', 'Cloudflare', 'Supabase', 'TypeScript'],
     accentColor: '#f59e0b',
+    caseRoute: '/projects/cuotero',
   },
   {
     title: 'Finanzas — App de finanzas personales',
     description:
-      'App de finanzas personales con metas y fondos de ahorro. Backend en NestJS con TypeScript y Prisma, respaldado por 159 pruebas automatizadas.',
+      'App de finanzas personales con metas y fondos de ahorro. API en NestJS con TypeScript y Prisma, y 159 pruebas automatizadas entre la API y la web.',
     image: finanzasImg,
     demoUrl: '',
     repos: [
@@ -87,6 +88,7 @@ export const projects = [
     ],
     stack: ['NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'Nuxt 4', 'Vitest'],
     accentColor: '#22c55e',
+    caseRoute: '/projects/finanzas',
   },
   {
     title: 'Café Central — Pedidos por QR',
@@ -106,6 +108,7 @@ export const projects = [
     ],
     stack: ['NestJS', 'Supabase', 'Supabase Realtime', 'Nuxt UI', 'Nuxt 4'],
     accentColor: '#a16207',
+    caseRoute: '/projects/cafe-central',
   },
   {
     title: 'El Peregrino — Juego pixel art (en desarrollo)',
@@ -254,4 +257,3 @@ export const projects = [
     accentColor: '#e74c3c',
   },
 ]
-

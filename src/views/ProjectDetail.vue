@@ -1,6 +1,8 @@
 <template>
   <div v-if="caso" class="case">
-    <router-link to="/projects" class="case__back">{{ t.caseBack }}</router-link>
+    <router-link to="/projects" class="case__back">{{
+      t.caseBack
+    }}</router-link>
 
     <!-- Portada -->
     <header class="case__hero">
@@ -10,13 +12,19 @@
           {{ texto.status }}
         </span>
         <h1 class="case__title">{{ caso.title }}</h1>
-        <p class="case__client">{{ caso.client }}</p>
+        <p v-if="caso.client" class="case__client">{{ caso.client }}</p>
         <p class="case__summary">{{ texto.summary }}</p>
         <div class="case__chips">
-          <span v-for="tech in caso.stack" :key="tech" class="case__chip">{{ tech }}</span>
+          <span v-for="tech in caso.stack" :key="tech" class="case__chip">{{
+            tech
+          }}</span>
         </div>
       </div>
-      <button class="case__hero-shot" type="button" @click="abrir(portada, caso.title)">
+      <button
+        class="case__hero-shot"
+        type="button"
+        @click="abrir(portada, caso.title)"
+      >
         <img :src="portada" :alt="caso.title" />
       </button>
     </header>
@@ -42,7 +50,11 @@
       <h2>{{ t.caseSolution }}</h2>
       <p class="case__lead">{{ texto.solution.intro }}</p>
       <div class="case__grid">
-        <article v-for="m in texto.solution.modules" :key="m.name" class="case__box">
+        <article
+          v-for="m in texto.solution.modules"
+          :key="m.name"
+          class="case__box"
+        >
           <Icon :icon="m.icon" class="case__box-icon" />
           <h3>{{ m.name }}</h3>
           <p>{{ m.text }}</p>
@@ -51,7 +63,7 @@
     </section>
 
     <!-- Casos de uso -->
-    <section class="case__section">
+    <section v-if="texto.useCases?.length" class="case__section">
       <h2>{{ t.caseUseCases }}</h2>
       <div class="case__grid case__grid--2">
         <article v-for="u in texto.useCases" :key="u.who" class="case__box">
@@ -65,12 +77,29 @@
     <section class="case__section">
       <h2>{{ t.caseGallery }}</h2>
       <p class="case__note">{{ t.caseSampleData }}</p>
-      <div class="case__gallery">
+      <!-- Capturas de celular, en su propia fila y sin recortar -->
+      <div
+        v-if="capturasCelular.length"
+        class="case__gallery case__gallery--phones"
+      >
         <button
-          v-for="img in texto.gallery"
+          v-for="img in capturasCelular"
+          :key="img.caption"
+          type="button"
+          class="case__shot case__shot--phone"
+          @click="abrir(img.src, img.caption)"
+        >
+          <img :src="img.src" :alt="img.caption" loading="lazy" />
+          <span>{{ img.caption }}</span>
+        </button>
+      </div>
+      <div v-if="capturasAnchas.length" class="case__gallery">
+        <button
+          v-for="img in capturasAnchas"
           :key="img.caption"
           type="button"
           class="case__shot"
+          :class="{ 'case__shot--full': img.full }"
           @click="abrir(img.src, img.caption)"
         >
           <img :src="img.src" :alt="img.caption" loading="lazy" />
@@ -80,7 +109,7 @@
     </section>
 
     <!-- Etiquetas -->
-    <section class="case__section">
+    <section v-if="texto.labels?.length" class="case__section">
       <h2>{{ t.caseLabels }}</h2>
       <div class="case__gallery case__gallery--labels">
         <button
@@ -100,20 +129,29 @@
     <section class="case__section">
       <h2>{{ t.caseChallenges }}</h2>
       <div class="case__challenges">
-        <article v-for="c in texto.challenges" :key="c.problem" class="case__challenge">
-          <p><strong>{{ t.caseProblemLabel }}:</strong> {{ c.problem }}</p>
-          <p><strong>{{ t.caseSolutionLabel }}:</strong> {{ c.solution }}</p>
+        <article
+          v-for="c in texto.challenges"
+          :key="c.problem"
+          class="case__challenge"
+        >
+          <p>
+            <strong>{{ t.caseProblemLabel }}:</strong> {{ c.problem }}
+          </p>
+          <p>
+            <strong>{{ t.caseSolutionLabel }}:</strong> {{ c.solution }}
+          </p>
         </article>
       </div>
     </section>
 
     <!-- Arquitectura -->
-    <section class="case__section">
+    <section v-if="texto.architecture?.length" class="case__section">
       <h2>{{ t.caseArchitecture }}</h2>
       <ul class="case__list">
         <li v-for="a in texto.architecture" :key="a">{{ a }}</li>
       </ul>
       <button
+        v-if="texto.architectureImage"
         type="button"
         class="case__arch"
         @click="abrir(texto.architectureImage, t.caseArchitecture)"
@@ -123,14 +161,17 @@
     </section>
 
     <!-- Seguridad y operación -->
-    <section class="case__section case__two">
-      <div>
+    <section
+      v-if="texto.security?.length || texto.operations?.length"
+      class="case__section case__two"
+    >
+      <div v-if="texto.security?.length">
         <h2>{{ t.caseSecurity }}</h2>
         <ul class="case__list">
           <li v-for="s in texto.security" :key="s">{{ s }}</li>
         </ul>
       </div>
-      <div>
+      <div v-if="texto.operations?.length">
         <h2>{{ t.caseOperations }}</h2>
         <ul class="case__list">
           <li v-for="o in texto.operations" :key="o">{{ o }}</li>
@@ -145,14 +186,16 @@
         <article v-for="g in texto.stackGroups" :key="g.name" class="case__box">
           <h3>{{ g.name }}</h3>
           <div class="case__chips">
-            <span v-for="i in g.items" :key="i" class="case__chip">{{ i }}</span>
+            <span v-for="i in g.items" :key="i" class="case__chip">{{
+              i
+            }}</span>
           </div>
         </article>
       </div>
     </section>
 
     <!-- Pendientes -->
-    <section class="case__section">
+    <section v-if="texto.pending?.length" class="case__section">
       <h2>{{ t.casePending }}</h2>
       <ul class="case__list">
         <li v-for="p in texto.pending" :key="p">{{ p }}</li>
@@ -160,7 +203,12 @@
     </section>
 
     <!-- Visor de imágenes -->
-    <div v-if="visor" class="case__lightbox" role="dialog" @click="visor = null">
+    <div
+      v-if="visor"
+      class="case__lightbox"
+      role="dialog"
+      @click="visor = null"
+    >
       <button type="button" class="case__close" :aria-label="t.caseClose">
         <Icon icon="mdi:close" />
       </button>
@@ -181,8 +229,13 @@ import { useTheme } from '../composables/useTheme'
 import NotFoundView from './NotFoundView.vue'
 import { setSeo } from '../lib/seo'
 import sistemaDeGestion from '../data/casos/sistema-de-gestion'
+import cuotero from '../data/casos/cuotero'
+import finanzas from '../data/casos/finanzas'
+import cafeCentral from '../data/casos/cafe-central'
 
-const casos = { [sistemaDeGestion.slug]: sistemaDeGestion }
+const casos = Object.fromEntries(
+  [sistemaDeGestion, cuotero, finanzas, cafeCentral].map((c) => [c.slug, c]),
+)
 
 const route = useRoute()
 const { t, locale } = useLocale()
@@ -196,6 +249,12 @@ const portada = computed(() =>
     : caso.value?.cover,
 )
 const texto = computed(() => caso.value?.[locale.value] ?? caso.value?.es)
+const capturasCelular = computed(() =>
+  (texto.value?.gallery ?? []).filter((i) => i.phone),
+)
+const capturasAnchas = computed(() =>
+  (texto.value?.gallery ?? []).filter((i) => !i.phone),
+)
 
 // Título y descripción de la pestaña y de los buscadores.
 watch(
@@ -203,11 +262,18 @@ watch(
   () => {
     const lang = locale.value
     if (!caso.value) {
-      setSeo({ title: t.value.seoNotFoundTitle, path: route.path, lang, noindex: true })
+      setSeo({
+        title: t.value.seoNotFoundTitle,
+        path: route.path,
+        lang,
+        noindex: true,
+      })
       return
     }
     setSeo({
-      title: `${caso.value.title} — ${caso.value.client} | Jheremy Conca`,
+      title: caso.value.client
+        ? `${caso.value.title} — ${caso.value.client} | Jheremy Conca`
+        : `${caso.value.title} | Jheremy Conca`,
       description: texto.value.summary,
       path: `/projects/${caso.value.slug}`,
       lang,
@@ -498,6 +564,26 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
   display: block;
 }
 
+.case__gallery--phones {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  margin-bottom: 16px;
+}
+
+.case__shot--phone img {
+  aspect-ratio: 9 / 19.5;
+  object-position: top center;
+}
+
+/* Capturas muy anchas (p. ej. una hoja de Excel): fila completa, sin recorte */
+.case__shot--full {
+  grid-column: 1 / -1;
+}
+
+.case__shot--full img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
 .case__shot--label {
   background: #fff;
 }
@@ -604,6 +690,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
   .case__grid--2,
   .case__gallery {
     grid-template-columns: 1fr;
+  }
+  .case__gallery--phones {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 </style>

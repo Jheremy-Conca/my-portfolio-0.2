@@ -86,6 +86,11 @@ Plain functions returning refs/computed. External APIs are called directly from 
 - Projects list: `src/data/projects.js` (exported `projects` array used by `views/Projects.vue`).
   Screenshots are imported from `src/assets/projects/<slug>/`; a project with `image: ''` renders
   a letter placeholder. Filter chips derive their tech list from the `stack` arrays.
+- Project pages (`/projects/:slug`, `views/ProjectDetail.vue`): one file per project in
+  `src/data/casos/` (sistema-de-gestion, cuotero, finanzas, cafe-central), registered in the
+  `casos` map of the view and linked from `projects.js` with `caseRoute`. Sections without data
+  are hidden; gallery items with `phone: true` go in their own uncropped row, `full: true` spans
+  the whole row. Add each new page to `public/sitemap.xml`.
 - Tech stack icons: `src/constants/techIcons.js`.
 
 ## Conventions
