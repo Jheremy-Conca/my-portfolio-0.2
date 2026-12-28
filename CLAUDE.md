@@ -38,7 +38,9 @@ Vue 3 (SFCs, `<script setup>` only) + Vue Router 4 + Vite 7. No TypeScript, no P
 SPA. Routes in `src/router/router.js`: `/` → `views/Home.vue` (eager), `/projects` and the
 catch-all 404 are lazy-imported. `App.vue` renders `<ControlsBar />` + `<router-view />` and
 calls `useTheme()` once so the saved background color applies on load regardless of route.
-`public/_redirects` (Netlify) and `vercel.json` provide the SPA history fallback.
+Hosted on Cloudflare Pages (`jheremydev.pages.dev`), which serves `index.html` as the SPA
+fallback on its own (there is no `404.html`). `netlify.toml` 301-redirects the old
+`jheremydev.netlify.app` to the new address; `vercel.json` is kept for Vercel.
 
 ### Home page = bento grid of cards
 
