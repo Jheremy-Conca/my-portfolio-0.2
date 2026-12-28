@@ -80,9 +80,13 @@ const dictionary = {
     githubDesc: 'Mi perfil de GitHub, donde subo mis proyectos.',
 
     // Clima
-    weatherWarm: 'Caluroso',
-    weatherMild: 'Templado',
-    weatherCold: 'Frío',
+    weatherClear: 'Despejado',
+    weatherPartly: 'Parcialmente nublado',
+    weatherCloudy: 'Nublado',
+    weatherFog: 'Neblina',
+    weatherDrizzle: 'Garúa',
+    weatherRain: 'Lluvia',
+    weatherStorm: 'Tormenta',
 
     // Discord
     ctrlDark: 'Tema oscuro',
@@ -165,9 +169,13 @@ const dictionary = {
     githubTitle: 'Github',
     githubDesc: 'My GitHub profile, where I upload my projects.',
 
-    weatherWarm: 'Hot',
-    weatherMild: 'Mild',
-    weatherCold: 'Cold',
+    weatherClear: 'Clear',
+    weatherPartly: 'Partly cloudy',
+    weatherCloudy: 'Cloudy',
+    weatherFog: 'Fog',
+    weatherDrizzle: 'Drizzle',
+    weatherRain: 'Rain',
+    weatherStorm: 'Storm',
 
     ctrlDark: 'Dark theme',
     ctrlLight: 'Light theme',

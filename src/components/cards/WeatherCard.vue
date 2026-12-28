@@ -35,14 +35,19 @@ import { useLocale } from '../../composables/useLocale'
 
 const { t } = useLocale()
 
-const { temperature, localTime, weatherKind, period } = useWeather()
+const { temperature, localTime, weatherKind, weatherCode, period } = useWeather()
 
-// Traduce la condición climática según la temperatura actual
+// Texto de la condición según el código WMO, para que coincida con el ícono
 const weatherLabel = computed(() => {
-  if (temperature.value == null) return '…'
-  if (temperature.value >= 25) return t.value.weatherWarm
-  if (temperature.value <= 15) return t.value.weatherCold
-  return t.value.weatherMild
+  const code = weatherCode.value
+  if (code == null) return '…'
+  if (code === 0) return t.value.weatherClear
+  if (code === 1 || code === 2) return t.value.weatherPartly
+  if (code === 45 || code === 48) return t.value.weatherFog
+  if (code >= 51 && code <= 57) return t.value.weatherDrizzle
+  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return t.value.weatherRain
+  if (code >= 95) return t.value.weatherStorm
+  return t.value.weatherCloudy
 })
 </script>
 

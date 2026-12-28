@@ -8,6 +8,8 @@ export function useWeather() {
   const localTime = ref('')
   // Tipo de cielo para el ícono animado: sol, luna, nublado, lluvia...
   const weatherKind = ref('loading')
+  // Código WMO crudo, para el texto de la condición (despejado, garúa, lluvia...)
+  const weatherCode = ref(null)
   // madrugada | amanecer | manana | mediodia | tarde | anochecer | noche
   const period = ref('manana')
 
@@ -25,6 +27,7 @@ export function useWeather() {
   // Códigos WMO de Open-Meteo → tipo de ícono
   const setWeatherKind = (code, isDay) => {
     const dia = isDay !== 0
+    weatherCode.value = code
     if (code === 0) weatherKind.value = dia ? 'sun' : 'moon'
     else if (code === 1 || code === 2)
       weatherKind.value = dia ? 'partly-day' : 'partly-night'
@@ -87,6 +90,7 @@ export function useWeather() {
     temperature,
     localTime,
     weatherKind,
+    weatherCode,
     period,
     fetchWeather,
   }
