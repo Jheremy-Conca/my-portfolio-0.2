@@ -10,7 +10,7 @@
   <!-- Con track -->
   <BaseCard
     v-else-if="track"
-    :bg="`url(${albumImage}) center / cover no-repeat`"
+    :bg="cardBg"
     keep-bg
     class="spotify-card"
   >
@@ -56,7 +56,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { Icon } from '@iconify/vue'
 import BaseCard from '../ui/BaseCard.vue'
 import { useLastfm } from '../../composables/useLastfm'
@@ -73,6 +73,13 @@ const {
   isNowPlaying,
 } = useLastfm()
 const isLoading = ref(true)
+
+// Si no se encontró carátula, un degradado verde en lugar de un fondo negro vacío
+const cardBg = computed(() =>
+  albumImage.value
+    ? `url(${albumImage.value}) center / cover no-repeat`
+    : 'radial-gradient(circle at 80% 15%, #1db954 0%, #146c35 35%, #0b2a17 70%, #121212 100%)',
+)
 
 onMounted(async () => {
   await fetchTrack()
