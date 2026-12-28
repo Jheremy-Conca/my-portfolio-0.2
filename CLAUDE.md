@@ -91,6 +91,10 @@ Plain functions returning refs/computed. External APIs are called directly from 
   `casos` map of the view and linked from `projects.js` with `caseRoute`. Sections without data
   are hidden; gallery items with `phone: true` go in their own uncropped row, `full: true` spans
   the whole row. Add each new page to `public/sitemap.xml`.
+- CV: edit `cv/cv-jheremy-conca.html` (one A4 page) and regenerate `public/cv-jheremy-conca.pdf`
+  with `node cv/generar-pdf.mjs` (needs Playwright). Check it stays on one page (`pdfinfo`).
+- Project cards: on touch screens (`hover: none`) the buttons are always shown below the image,
+  since the hover overlay can't be used there.
 - Tech stack icons: `src/constants/techIcons.js`.
 
 ## Conventions

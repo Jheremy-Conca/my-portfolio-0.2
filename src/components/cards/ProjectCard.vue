@@ -40,7 +40,7 @@
         <router-link
           v-if="caseRoute"
           :to="caseRoute"
-          class="project-card__btn"
+          class="project-card__btn project-card__btn--case"
           @click.stop
         >
           {{ t.projectSeeCase }}
@@ -133,7 +133,11 @@ const normalizedRepos = computed(() => {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--surface-deep) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--surface-deep) 100%
+  );
 }
 
 .project-card__image {
@@ -175,6 +179,51 @@ const normalizedRepos = computed(() => {
 
 .project-card:hover .project-card__overlay {
   opacity: 1;
+}
+
+/* En celulares no hay hover: los botones van siempre visibles bajo la imagen */
+@media (hover: none) {
+  .project-card__image-wrap {
+    aspect-ratio: auto;
+    background: none;
+  }
+
+  .project-card__image,
+  .project-card__image-fallback {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    background: linear-gradient(
+      135deg,
+      var(--accent) 0%,
+      var(--surface-deep) 100%
+    );
+  }
+
+  .project-card__overlay {
+    position: static;
+    opacity: 1;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 0.9rem 1.1rem 0;
+    background: none;
+  }
+
+  .project-card .project-card__btn {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  .project-card__btn--case {
+    order: -1;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+
+  .project-card:hover .project-card__image {
+    transform: none;
+  }
 }
 
 .project-card__btn {
