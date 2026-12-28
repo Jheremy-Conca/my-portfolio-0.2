@@ -56,22 +56,48 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
 import BaseCard from '../ui/BaseCard.vue'
 import { useLastfm } from '../../composables/useLastfm'
+import { useLanyard } from '../../composables/useLanyard'
 import { useLocale } from '../../composables/useLocale'
 
 const { t } = useLocale()
+// Dos fuentes: Discord (vía Lanyard) sabe al instante qué suena en Spotify;
+// cuando no suena nada, se muestra la última canción guardada en ListenBrainz.
 const {
-  track,
+  track: savedTrack,
   fetchTrack,
   startPolling,
-  artistNames,
-  trackName,
-  albumImage,
-  isNowPlaying,
 } = useLastfm()
+const { data: lanyard, start: startLanyard } = useLanyard()
+
+const liveTrack = computed(() => {
+  const s = lanyard.value?.listening_to_spotify ? lanyard.value.spotify : null
+  if (!s) return null
+  return {
+    name: s.song,
+    // Discord separa los artistas con ";"
+    artist: (s.artist || '').split(/;\s*/).join(', '),
+    image: s.album_art_url || null,
+    isNowPlaying: true,
+  }
+})
+
+// Última canción vista en Discord: al pausar se muestra como "reciente", porque es
+// más nueva que la que tenga ListenBrainz (que se actualiza con retraso)
+const lastLive = ref(null)
+watch(liveTrack, (live) => {
+  if (live) lastLive.value = { ...live, isNowPlaying: false }
+})
+
+const track = computed(() => liveTrack.value || lastLive.value || savedTrack.value)
+const trackName = computed(() => track.value?.name || '')
+const artistNames = computed(() => track.value?.artist || '')
+const albumImage = computed(() => track.value?.image || null)
+const isNowPlaying = computed(() => track.value?.isNowPlaying || false)
+
 const isLoading = ref(true)
 
 // Si no se encontró carátula, un degradado verde en lugar de un fondo negro vacío
@@ -81,7 +107,14 @@ const cardBg = computed(() =>
     : 'radial-gradient(circle at 80% 15%, #1db954 0%, #146c35 35%, #0b2a17 70%, #121212 100%)',
 )
 
+// Deja de mostrar "cargando" en cuanto responda cualquiera de las dos fuentes
+// (la API de ListenBrainz puede tardar si el servidor estaba dormido)
+watch(liveTrack, (live) => {
+  if (live) isLoading.value = false
+})
+
 onMounted(async () => {
+  startLanyard()
   await fetchTrack()
   isLoading.value = false
   startPolling()

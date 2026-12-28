@@ -1,29 +1,21 @@
 // src/composables/useDiscord.js
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
+import { useLanyard, DISCORD_ID } from './useLanyard'
 
-export function useDiscord(discordId = '761025313412218921') {
+export function useDiscord() {
+  const { status, data, start } = useLanyard()
+
   // presence: null mientras carga, luego 'online' | 'idle' | 'dnd' | 'offline'
   // o 'unavailable' si Lanyard no conoce la cuenta (no está en su servidor)
-  const presence = ref(null)
-  const profileUrl = `https://discord.com/users/${discordId}`
+  const presence = computed(() => {
+    if (status.value === 'unavailable') return 'unavailable'
+    if (status.value === 'error') return 'offline'
+    return data.value?.discord_status ?? null
+  })
+  const profileUrl = `https://discord.com/users/${DISCORD_ID}`
 
-  const fetchDiscordStatus = async () => {
-    // Si Lanyard ya dijo que no conoce la cuenta, no se vuelve a preguntar
-    if (presence.value === 'unavailable') return
-    try {
-      const res = await fetch(`https://api.lanyard.rest/v1/users/${discordId}`)
-      if (res.status === 404) {
-        presence.value = 'unavailable'
-        return
-      }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const data = await res.json()
-      presence.value = data.data.discord_status
-    } catch (e) {
-      console.warn('No se pudo obtener presencia de Discord:', e.message)
-      presence.value = 'offline'
-    }
-  }
+  // La presencia llega en tiempo real; llamarlo varias veces no abre más conexiones
+  const fetchDiscordStatus = start
 
   const statusClass = computed(() => presence.value || 'offline')
 

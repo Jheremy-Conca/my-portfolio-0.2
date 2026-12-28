@@ -25,7 +25,7 @@
 
 <script setup>
 import BaseCard from '../ui/BaseCard.vue'
-import { computed, onMounted, onUnmounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useDiscord } from '../../composables/useDiscord'
 import { useLocale } from '../../composables/useLocale'
@@ -50,12 +50,8 @@ const presenceMessage = computed(() => {
   }
 })
 
-let intervalId
-onMounted(() => {
-  fetchDiscordStatus()
-  intervalId = setInterval(fetchDiscordStatus, 30000)
-})
-onUnmounted(() => clearInterval(intervalId))
+// La presencia llega en tiempo real por Lanyard (ver useLanyard.js)
+onMounted(fetchDiscordStatus)
 </script>
 
 <style scoped>
