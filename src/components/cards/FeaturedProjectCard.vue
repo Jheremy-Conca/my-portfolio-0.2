@@ -23,7 +23,11 @@
         <p class="featured-card__desc">{{ texto.summary }}</p>
 
         <div class="featured-card__stack">
-          <span v-for="tech in caso.stack.slice(0, 5)" :key="tech" class="featured-card__badge">
+          <span
+            v-for="tech in caso.stack.slice(0, 5)"
+            :key="tech"
+            class="featured-card__badge"
+          >
             {{ tech }}
           </span>
         </div>
@@ -31,7 +35,7 @@
         <p class="featured-card__also">
           {{ t.featuredAlso }}
           <strong>Cuotero</strong> · <strong>Finanzas</strong> ·
-          <strong>Café Central</strong>
+          <strong>Café Central</strong> · <strong>Lotiva</strong>
         </p>
       </div>
 

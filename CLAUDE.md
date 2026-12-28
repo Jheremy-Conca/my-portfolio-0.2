@@ -87,11 +87,13 @@ Plain functions returning refs/computed. External APIs are called directly from 
   Screenshots are imported from `src/assets/projects/<slug>/`; a project with `image: ''` renders
   a letter placeholder. Filter chips derive their tech list from the `stack` arrays.
 - Project pages (`/projects/:slug`, `views/ProjectDetail.vue`): one file per project in
-  `src/data/casos/` (sistema-de-gestion, cuotero, finanzas, cafe-central), registered in the
+  `src/data/casos/` (sistema-de-gestion, cuotero, finanzas, cafe-central, lotiva), registered in the
   `casos` map of the view and linked from `projects.js` with `caseRoute`. Sections without data
   are hidden; gallery items with `phone: true` go in their own uncropped row, `full: true` spans
-  the whole row. Add each new page to `public/sitemap.xml`.
-- CV: edit `cv/cv-jheremy-conca.html` (one A4 page) and regenerate `public/cv-jheremy-conca.pdf`
+  the whole row. Add each new page to `public/sitemap.xml`. Lotiva's repo is private: no repo
+  links and never name its client company.
+- CV: edit `cv/cv-jheremy-conca.html` and `cv/cv-jheremy-conca-en.html` (one A4 page each; the
+  CvCard downloads the one for the current locale) and regenerate both PDFs in `public/`
   with `node cv/generar-pdf.mjs` (needs Playwright). Check it stays on one page (`pdfinfo`).
 - Project cards: on touch screens (`hover: none`) the buttons are always shown below the image,
   since the hover overlay can't be used there.

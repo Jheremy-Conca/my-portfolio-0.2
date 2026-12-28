@@ -232,9 +232,13 @@ import sistemaDeGestion from '../data/casos/sistema-de-gestion'
 import cuotero from '../data/casos/cuotero'
 import finanzas from '../data/casos/finanzas'
 import cafeCentral from '../data/casos/cafe-central'
+import lotiva from '../data/casos/lotiva'
 
 const casos = Object.fromEntries(
-  [sistemaDeGestion, cuotero, finanzas, cafeCentral].map((c) => [c.slug, c]),
+  [sistemaDeGestion, cuotero, finanzas, cafeCentral, lotiva].map((c) => [
+    c.slug,
+    c,
+  ]),
 )
 
 const route = useRoute()

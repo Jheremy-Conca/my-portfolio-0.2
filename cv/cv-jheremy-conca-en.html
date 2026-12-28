@@ -1,0 +1,335 @@
+<!doctype html>
+<!--
+  Fuente del CV. Para regenerar public/cv-jheremy-conca.pdf y public/cv-jheremy-conca-en.pdf:
+  node cv/generar-pdf.mjs
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Resume — Jheremy William Conca Chavarria</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 11mm 14mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        font-size: 9pt;
+        line-height: 1.32;
+        color: #1f1b2e;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header {
+        border-bottom: 2px solid #7552a1;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-size: 20pt;
+        margin: 0;
+        letter-spacing: -0.02em;
+        color: #2a1f45;
+      }
+      .rol {
+        font-size: 11.5pt;
+        font-weight: 600;
+        color: #7552a1;
+        margin: 1px 0 5px;
+      }
+      .contacto {
+        font-size: 9pt;
+        color: #4a4560;
+      }
+      .contacto span + span::before {
+        content: '·';
+        margin: 0 6px;
+        color: #a99bc6;
+      }
+      .contacto a {
+        color: #5b3d86;
+        font-weight: 500;
+      }
+      h2 {
+        font-size: 10pt;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #7552a1;
+        margin: 9px 0 4px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid #e3dcef;
+      }
+      p {
+        margin: 0;
+      }
+      .item {
+        margin-bottom: 6px;
+        break-inside: avoid;
+      }
+      .item__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .item__title {
+        font-weight: 700;
+        font-size: 10.2pt;
+        color: #2a1f45;
+      }
+      .item__date {
+        font-size: 8.8pt;
+        color: #6b6580;
+        white-space: nowrap;
+      }
+      .item__sub {
+        font-size: 8.8pt;
+        color: #5a5470;
+        margin: 1px 0 2px;
+      }
+      .item__sub b {
+        color: #5b3d86;
+        font-weight: 600;
+      }
+      ul {
+        margin: 2px 0 0;
+        padding-left: 15px;
+      }
+      li {
+        margin: 1px 0;
+      }
+      li::marker {
+        color: #7552a1;
+      }
+      .skills {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 2px 10px;
+      }
+      .skills dt {
+        font-weight: 600;
+        color: #2a1f45;
+      }
+      .skills dd {
+        margin: 0;
+      }
+      .edu .item {
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Jheremy William Conca Chavarria</h1>
+      <p class="rol">Full Stack Developer</p>
+      <p class="contacto">
+        <span>Lima, Peru</span>
+        <span>+51 987 485 261</span>
+        <span
+          ><a href="mailto:concajheremy@gmail.com"
+            >concajheremy@gmail.com</a
+          ></span
+        >
+        <span
+          ><a href="https://jheremydev.pages.dev">jheremydev.pages.dev</a></span
+        >
+        <span
+          ><a href="https://github.com/Jheremy-Conca"
+            >github.com/Jheremy-Conca</a
+          ></span
+        >
+      </p>
+    </header>
+
+    <h2>Profile</h2>
+    <p>
+      Full stack developer with a degree in Computing and IT from CIBERTEC. I
+      build systems that are in production today: the management system of a
+      chemical company and the installment collection app of a retail store. I
+      work with TypeScript, NestJS, Prisma, PostgreSQL and Vue/Nuxt, with
+      automated tests and deployments on Cloudflare, Render and Supabase.
+    </p>
+
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title"
+          >Full Stack Developer — Excellence Chemical S.A.C.</span
+        >
+        <span class="item__date">2026 – Present</span>
+      </div>
+      <p class="item__sub">
+        Lima, Peru · Case study:
+        <a href="https://jheremydev.pages.dev/projects/sistema-de-gestion"
+          ><b>jheremydev.pages.dev/projects/sistema-de-gestion</b></a
+        >
+      </p>
+      <ul>
+        <li>
+          Built the company's internal management system, now in production: QR
+          labeling of supplies, ISO documentation with KPIs, orders, quotes and
+          role-based users.
+        </li>
+        <li>
+          REST API in NestJS and Prisma on PostgreSQL (Supabase), and a web app
+          in Nuxt 4, Vue 3, Tailwind and TanStack Query.
+        </li>
+        <li>
+          Windows agent in Node.js that prints labels on a thermal printer
+          (Puppeteer and PowerShell/GDI+), with several label formats.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Featured projects</h2>
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title">Cuotero — Installment sales collection</span>
+        <span class="item__date">In production</span>
+      </div>
+      <p class="item__sub">
+        Nuxt 4 (PWA), Hono, Cloudflare Workers, Prisma, Supabase, TypeScript ·
+        Case study:
+        <a href="https://jheremydev.pages.dev/projects/cuotero"
+          ><b>jheremydev.pages.dev/projects/cuotero</b></a
+        >
+      </p>
+      <ul>
+        <li>
+          PWA that lets a store's collector record payments on the street from a
+          phone, even offline: a local queue keeps the payments and sends them
+          when the signal returns.
+        </li>
+        <li>
+          API in Hono on Cloudflare Workers with Hyperdrive; balances are
+          computed from payments and never stored, so they can't drift.
+        </li>
+        <li>
+          Excel reports built on the phone itself and an automatic nightly
+          backup.
+        </li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title">Finanzas — Personal finance app</span>
+        <span class="item__date">In personal use</span>
+      </div>
+      <p class="item__sub">
+        NestJS, Prisma, PostgreSQL, Nuxt 4, OpenAPI, Vitest · Case study:
+        <a href="https://jheremydev.pages.dev/projects/finanzas"
+          ><b>jheremydev.pages.dev/projects/finanzas</b></a
+        >
+      </p>
+      <ul>
+        <li>
+          Installable app with savings funds, transactions and goals with
+          progress; balances are computed from transactions in integer cents,
+          and the database rejects invalid data with CHECK rules.
+        </li>
+        <li>
+          159 automated tests (95 in the API and 64 in the web app), client
+          generated from OpenAPI, Argon2id passwords and CSRF protection.
+        </li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title"
+          >Café Central — QR ordering for coffee shops</span
+        >
+        <span class="item__date">Ready for a pilot</span>
+      </div>
+      <p class="item__sub">
+        NestJS 11, Zod, Supabase Realtime, Nuxt 4, Nuxt UI, Jest · Case study:
+        <a href="https://jheremydev.pages.dev/projects/cafe-central"
+          ><b>jheremydev.pages.dev/projects/cafe-central</b></a
+        >
+      </p>
+      <ul>
+        <li>
+          Customers order by scanning their table's QR code and pay with Yape or
+          Plin; waiters, bar and management follow orders in real time.
+        </li>
+        <li>
+          Idempotent orders so nothing is charged twice, timing and bottleneck
+          metrics, and 57 Jest test cases.
+        </li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title"
+          >Lotiva — ERP for a chemical supplies company</span
+        >
+        <span class="item__date">In development</span>
+      </div>
+      <p class="item__sub">
+        pnpm monorepo, NestJS, Prisma, PostgreSQL, Next.js, React, shadcn/ui,
+        pg-boss, Vitest, Playwright, GitHub Actions
+      </p>
+      <ul>
+        <li>
+          Working modules: customers, products, quotes with PDF, inventory with
+          batches, expiry dates and stock ledger, purchasing, orders, dispatch,
+          and invoices and receipts with numbering series.
+        </li>
+        <li>
+          Company data isolated in two layers (API and PostgreSQL RLS),
+          permissions checked on every operation, amounts as Decimal and an
+          audit log of changes.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>TypeScript, JavaScript, SQL, Java, Kotlin</dd>
+      <dt>Backend</dt>
+      <dd>
+        NestJS, Node.js, Express, Hono, Prisma, Spring Boot, REST APIs, JWT
+      </dd>
+      <dt>Frontend</dt>
+      <dd>Vue 3, Nuxt 4, Next.js, React, Angular, Tailwind CSS, PWA</dd>
+      <dt>Databases</dt>
+      <dd>PostgreSQL, Supabase, MySQL, MongoDB</dd>
+      <dt>Testing and deploy</dt>
+      <dd>
+        Vitest, Jest, Playwright, GitHub Actions, Cloudflare, Render, Docker,
+        Git
+      </dd>
+    </dl>
+
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="item">
+        <div class="item__head">
+          <span class="item__title"
+            >CIBERTEC — Computing and Information Technology (graduate)</span
+          >
+          <span class="item__date">2022 – 2025</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item__head">
+          <span class="item__title"
+            >Universidad Privada del Norte (UPN) — Computer Systems
+            Engineering</span
+          >
+          <span class="item__date">2026 · 1st term</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

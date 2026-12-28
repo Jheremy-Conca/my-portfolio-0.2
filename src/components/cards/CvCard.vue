@@ -43,16 +43,15 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useLocale } from '../../composables/useLocale'
 
-defineProps({
-  cvPath: {
-    type: String,
-    default: '/cv-jheremy-conca.pdf',
-  },
-})
+const { t, locale } = useLocale()
 
-const { t } = useLocale()
+// CV en el idioma elegido (fuente en cv/, ver CLAUDE.md)
+const cvPath = computed(() =>
+  locale.value === 'en' ? '/cv-jheremy-conca-en.pdf' : '/cv-jheremy-conca.pdf',
+)
 </script>
 
 <style scoped>
@@ -70,7 +69,11 @@ const { t } = useLocale()
   border-radius: 18px;
   text-decoration: none;
   background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.18), transparent 55%),
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.18),
+      transparent 55%
+    ),
     linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
   color: #fff;
   transition:
@@ -158,7 +161,11 @@ const { t } = useLocale()
 
 :global(.theme-dark .cv-card) {
   background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1), transparent 55%),
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.1),
+      transparent 55%
+    ),
     linear-gradient(135deg, #0f766e 0%, #0f1715 100%);
   border-color: rgba(94, 234, 212, 0.2);
 }

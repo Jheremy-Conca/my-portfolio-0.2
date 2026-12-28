@@ -10,6 +10,7 @@ import etiquetadoImg from '../assets/projects/chemical/chemical.webp'
 import cuoteroImg from '../assets/projects/cuotero/portada.webp'
 import finanzasImg from '../assets/projects/finanzas/portada.webp'
 import cafeteriaImg from '../assets/projects/cafeteria/resumen.webp'
+import lotivaImg from '../assets/projects/lotiva/caso/proformas.webp'
 import peregrinoImg from '../assets/projects/peregrino/juego.webp'
 
 export const projects = [
@@ -109,6 +110,16 @@ export const projects = [
     stack: ['NestJS', 'Supabase', 'Supabase Realtime', 'Nuxt UI', 'Nuxt 4'],
     accentColor: '#a16207',
     caseRoute: '/projects/cafe-central',
+  },
+  {
+    title: 'Lotiva — ERP para insumos químicos (en desarrollo)',
+    description:
+      'ERP para una distribuidora de insumos químicos: proformas, inventario por lotes y vencimientos, compras, pedidos, despacho y factura y boleta. Monorepo con NestJS y Next.js, datos aislados con RLS y más de 700 pruebas automatizadas.',
+    image: lotivaImg,
+    demoUrl: '',
+    stack: ['NestJS', 'Prisma', 'PostgreSQL', 'Next.js', 'React', 'shadcn/ui'],
+    accentColor: '#0e7490',
+    caseRoute: '/projects/lotiva',
   },
   {
     title: 'El Peregrino — Juego pixel art (en desarrollo)',
