@@ -41,7 +41,7 @@
     <transition-group name="fade-up" tag="div" class="projects-view__grid">
       <ProjectCard
         v-for="project in filteredProjects"
-        :key="project.title"
+        :key="project.key"
         v-bind="project"
       />
     </transition-group>
@@ -58,9 +58,25 @@ import ProjectCard from '../components/cards/ProjectCard.vue'
 import { useLocale } from '../composables/useLocale'
 import { projects as projectList } from '../data/projects'
 
-const { t } = useLocale()
+const { t, locale } = useLocale()
 
-const projects = ref(projectList)
+// Título, descripción y nombres de repos en el idioma elegido. `key` usa el
+// título en español para que la lista no se vuelva a animar al cambiar de idioma.
+const projects = computed(() =>
+  projectList.map(({ en, ...p }) => {
+    const ingles = locale.value === 'en'
+    return {
+      ...p,
+      key: p.title,
+      title: ingles && en ? en.title : p.title,
+      description: ingles && en ? en.description : p.description,
+      repos: (p.repos ?? []).map(({ labelEn, ...r }) => ({
+        ...r,
+        label: ingles && labelEn ? labelEn : r.label,
+      })),
+    }
+  }),
+)
 
 const activeFilter = ref('all')
 
