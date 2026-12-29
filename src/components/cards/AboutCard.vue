@@ -171,14 +171,14 @@ defineProps({
   overflow: visible;
 }
 
-/* Colores de los anillos según el modo: morado y lila sobre la tarjeta
-   morada (claro), menta y turquesa sobre el verde oscuro (oscuro) */
+/* Colores de los anillos según el modo: los del avatar JW (naranja, morado
+   y celeste) en claro, menta y turquesa sobre el verde oscuro en oscuro */
 .arco {
-  --anillo-base: #c4b5fd;
-  --g1-a: #f5f3ff;
-  --g1-b: #c084fc;
-  --g2-a: #a855f7;
-  --g2-b: #e9d5ff;
+  --anillo-base: #7c3aed;
+  --g1-a: #ffd75e;
+  --g1-b: #f97316;
+  --g2-a: #7c3aed;
+  --g2-b: #22d3ee;
 }
 :global(.theme-dark .arco) {
   --anillo-base: #10b981;
