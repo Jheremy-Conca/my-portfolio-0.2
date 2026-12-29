@@ -1,5 +1,6 @@
 <template>
   <div class="not-found">
+    <JwLogo :size="150" class="not-found__logo" />
     <p class="not-found__code">404</p>
     <h1 class="not-found__title">{{ t.notFoundTitle }}</h1>
     <p class="not-found__desc">{{ t.notFoundDesc }}</p>
@@ -10,6 +11,7 @@
 </template>
 
 <script setup>
+import JwLogo from '../components/JwLogo.vue'
 import { useLocale } from '../composables/useLocale'
 
 const { t } = useLocale()
@@ -17,22 +19,29 @@ const { t } = useLocale()
 
 <style scoped>
 .not-found {
-  min-height: 100vh;
+  min-height: calc(100vh - 120px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--page);
   color: #fff;
   padding: 2rem;
+}
+
+.not-found__logo {
+  margin-bottom: 1.25rem;
 }
 
 .not-found__code {
   font-size: 5.5rem;
   font-weight: 800;
   margin: 0;
-  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--surface-deep) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--accent-strong) 0%,
+    var(--surface-deep) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

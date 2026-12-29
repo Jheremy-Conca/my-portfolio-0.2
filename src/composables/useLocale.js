@@ -129,6 +129,8 @@ const dictionary = {
     seoNotFoundTitle: 'Página no encontrada — Jheremy Conca',
 
     backHome: '← Volver al inicio',
+    logoAria: 'Ir al inicio',
+    footerMadeBy: 'Hecho por',
     notFoundTitle: 'Esta ruta no existe',
     notFoundDesc:
       'Parece que seguiste un enlace roto, o escribiste mal la dirección.',
@@ -223,6 +225,8 @@ const dictionary = {
     seoNotFoundTitle: 'Page not found — Jheremy Conca',
 
     backHome: '← Back to home',
+    logoAria: 'Go to home',
+    footerMadeBy: 'Made by',
     notFoundTitle: "This route doesn't exist",
     notFoundDesc:
       'Looks like you followed a broken link, or mistyped the address.',
