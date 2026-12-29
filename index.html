@@ -18,7 +18,10 @@
     <!-- Open Graph / redes sociales: las URLs deben ser absolutas -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jheremydev.pages.dev/" />
-    <meta property="og:title" content="Jheremy Conca — Desarrollador Full Stack" />
+    <meta
+      property="og:title"
+      content="Jheremy Conca — Desarrollador Full Stack"
+    />
     <meta
       property="og:description"
       content="Aplicaciones de principio a fin que resuelven problemas de negocios reales. Proyectos, CV y contacto."
@@ -60,7 +63,16 @@
           "addressLocality": "Lima",
           "addressCountry": "PE"
         },
-        "knowsAbout": ["NestJS", "Nuxt", "Vue", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Supabase"],
+        "knowsAbout": [
+          "NestJS",
+          "Nuxt",
+          "Vue",
+          "TypeScript",
+          "Node.js",
+          "PostgreSQL",
+          "Prisma",
+          "Supabase"
+        ],
         "sameAs": [
           "https://github.com/Jheremy-Conca",
           "https://www.linkedin.com/in/jheremy-william-conca-51aab7344/",
@@ -75,8 +87,223 @@
           document.documentElement.classList.add('theme-dark')
       } catch (e) {}
     </script>
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 45%, #2a1a4a, #0a030f 70%);
+        transition: opacity 0.5s ease;
+      }
+      #splash.sp-fuera {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #splash svg {
+        overflow: visible;
+      }
+      .sp-a1,
+      .sp-a2,
+      .sp-brillo {
+        transform-origin: 160px 160px;
+      }
+      .sp-a1 {
+        animation: sp-gira 6s linear infinite;
+      }
+      .sp-a2 {
+        animation: sp-gira 9s linear infinite reverse;
+      }
+      .sp-brillo {
+        animation: sp-late 3s ease-in-out infinite;
+      }
+      .sp-cursor {
+        animation: sp-parpadea 1s steps(1) infinite;
+      }
+      .sp-estrella {
+        animation: sp-titila 2.4s ease-in-out infinite;
+      }
+      .sp-e2 {
+        animation-delay: 0.8s;
+      }
+      .sp-e3 {
+        animation-delay: 1.6s;
+      }
+      @keyframes sp-gira {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes sp-late {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.03);
+        }
+      }
+      @keyframes sp-parpadea {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes sp-titila {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash * {
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <svg width="220" height="220" viewBox="0 0 320 320">
+        <defs>
+          <linearGradient id="sp-g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd75e" />
+            <stop offset="1" stop-color="#f97316" />
+          </linearGradient>
+          <linearGradient id="sp-g2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7c3aed" />
+            <stop offset="1" stop-color="#22d3ee" />
+          </linearGradient>
+          <linearGradient id="sp-txt" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd75e" />
+            <stop offset=".5" stop-color="#f97316" />
+            <stop offset="1" stop-color="#a855f7" />
+          </linearGradient>
+          <radialGradient id="sp-fondo" cx=".5" cy=".4" r=".7">
+            <stop offset="0" stop-color="#2a2145" />
+            <stop offset="1" stop-color="#120e22" />
+          </radialGradient>
+        </defs>
+        <circle
+          class="sp-brillo"
+          cx="160"
+          cy="160"
+          r="140"
+          fill="none"
+          stroke="#7c3aed"
+          stroke-width="10"
+          opacity=".4"
+        />
+        <circle
+          class="sp-a1"
+          cx="160"
+          cy="160"
+          r="140"
+          fill="none"
+          stroke="url(#sp-g1)"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-dasharray="250 190"
+        />
+        <circle
+          class="sp-a2"
+          cx="160"
+          cy="160"
+          r="130"
+          fill="none"
+          stroke="url(#sp-g2)"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-dasharray="160 248"
+        />
+        <circle cx="160" cy="160" r="120" fill="url(#sp-fondo)" />
+        <rect
+          class="sp-estrella"
+          x="104"
+          y="88"
+          width="4"
+          height="4"
+          fill="#fff"
+        />
+        <rect
+          class="sp-estrella sp-e2"
+          x="214"
+          y="102"
+          width="4"
+          height="4"
+          fill="#fff"
+        />
+        <rect
+          class="sp-estrella sp-e3"
+          x="200"
+          y="226"
+          width="3"
+          height="3"
+          fill="#fff"
+        />
+        <text
+          x="160"
+          y="182"
+          font-family="'Courier New',monospace"
+          font-weight="900"
+          font-size="78"
+          text-anchor="middle"
+          fill="url(#sp-txt)"
+          letter-spacing="4"
+        >
+          JW
+        </text>
+        <text
+          x="152"
+          y="218"
+          font-family="'Courier New',monospace"
+          font-weight="700"
+          font-size="20"
+          text-anchor="middle"
+          fill="#22d3ee"
+        >
+          &lt;/dev&gt;
+        </text>
+        <rect
+          class="sp-cursor"
+          x="196"
+          y="203"
+          width="10"
+          height="18"
+          fill="#22d3ee"
+        />
+      </svg>
+    </div>
+    <script>
+      // Pantalla de carga: solo la primera visita de la sesión
+      ;(function () {
+        var splash = document.getElementById('splash')
+        var visto = false
+        try {
+          visto = sessionStorage.getItem('splash-visto') === '1'
+          sessionStorage.setItem('splash-visto', '1')
+        } catch (e) {}
+        if (visto) {
+          splash.remove()
+          return
+        }
+        var inicio = Date.now()
+        window.__ocultarSplash = function () {
+          var espera = Math.max(0, 900 - (Date.now() - inicio))
+          setTimeout(function () {
+            splash.classList.add('sp-fuera')
+            setTimeout(function () {
+              splash.remove()
+            }, 500)
+          }, espera)
+        }
+      })()
+    </script>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
