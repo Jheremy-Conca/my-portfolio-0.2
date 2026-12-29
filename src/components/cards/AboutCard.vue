@@ -17,12 +17,12 @@
         >
           <defs>
             <linearGradient id="about-g1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffd75e" />
-              <stop offset="1" stop-color="#f97316" />
+              <stop class="g1-a" offset="0" />
+              <stop class="g1-b" offset="1" />
             </linearGradient>
             <linearGradient id="about-g2" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#7c3aed" />
-              <stop offset="1" stop-color="#22d3ee" />
+              <stop class="g2-a" offset="0" />
+              <stop class="g2-b" offset="1" />
             </linearGradient>
             <!-- Los anillos giran y se esconden al bajar a los hombros -->
             <linearGradient id="about-mitad" x1="0" y1="0" x2="0" y2="1">
@@ -54,7 +54,7 @@
               cy="384"
               r="378"
               fill="none"
-              stroke="#7c3aed"
+              stroke="var(--anillo-base)"
               stroke-width="18"
             />
             <circle
@@ -169,6 +169,35 @@ defineProps({
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+/* Colores de los anillos según el modo: morado y lila sobre la tarjeta
+   morada (claro), menta y turquesa sobre el verde oscuro (oscuro) */
+.arco {
+  --anillo-base: #c4b5fd;
+  --g1-a: #f5f3ff;
+  --g1-b: #c084fc;
+  --g2-a: #a855f7;
+  --g2-b: #e9d5ff;
+}
+:global(.theme-dark .arco) {
+  --anillo-base: #10b981;
+  --g1-a: #a7f3d0;
+  --g1-b: #34d399;
+  --g2-a: #14b8a6;
+  --g2-b: #22d3ee;
+}
+.g1-a {
+  stop-color: var(--g1-a);
+}
+.g1-b {
+  stop-color: var(--g1-b);
+}
+.g2-a {
+  stop-color: var(--g2-a);
+}
+.g2-b {
+  stop-color: var(--g2-b);
 }
 
 .arco__a1,
