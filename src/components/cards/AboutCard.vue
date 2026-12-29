@@ -6,13 +6,89 @@
     </div>
 
     <div class="image-container">
-      <img
-        :src="retrato"
-        alt="Retrato ilustrado de Jheremy Conca"
-        width="760"
-        height="734"
-        fetchpriority="high"
-      />
+      <div class="retrato">
+        <!-- Anillos del avatar JW alrededor de la cabeza: giran detrás del
+             retrato, así que la parte de abajo se esconde tras los hombros -->
+        <svg
+          class="arco"
+          viewBox="0 0 760 734"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient id="about-g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd75e" />
+              <stop offset="1" stop-color="#f97316" />
+            </linearGradient>
+            <linearGradient id="about-g2" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7c3aed" />
+              <stop offset="1" stop-color="#22d3ee" />
+            </linearGradient>
+            <!-- Los anillos giran y se esconden al bajar a los hombros -->
+            <linearGradient id="about-mitad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" />
+              <stop offset="0.93" stop-color="#fff" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <mask
+              id="about-mascara"
+              maskUnits="userSpaceOnUse"
+              x="-20"
+              y="-40"
+              width="800"
+              height="900"
+            >
+              <rect
+                x="-20"
+                y="-40"
+                width="800"
+                height="900"
+                fill="url(#about-mitad)"
+              />
+            </mask>
+          </defs>
+          <g mask="url(#about-mascara)">
+            <circle
+              class="arco__base"
+              cx="382"
+              cy="384"
+              r="378"
+              fill="none"
+              stroke="#7c3aed"
+              stroke-width="18"
+            />
+            <circle
+              class="arco__a1"
+              cx="382"
+              cy="384"
+              r="378"
+              fill="none"
+              stroke="url(#about-g1)"
+              stroke-width="15"
+              stroke-linecap="round"
+              stroke-dasharray="770 1605"
+            />
+            <circle
+              class="arco__a2"
+              cx="382"
+              cy="384"
+              r="356"
+              fill="none"
+              stroke="url(#about-g2)"
+              stroke-width="11"
+              stroke-linecap="round"
+              stroke-dasharray="490 880 270 597"
+            />
+          </g>
+        </svg>
+        <img
+          :src="retrato"
+          alt="Retrato ilustrado de Jheremy Conca"
+          width="760"
+          height="734"
+          fetchpriority="high"
+        />
+      </div>
     </div>
   </BaseCard>
 </template>
@@ -71,22 +147,95 @@ defineProps({
   pointer-events: none;
 }
 
-/* El retrato (busto) se amplía para llenar la tarjeta como en un retrato de
-   perfil: la tarjeta lo corta por abajo, a la altura del pecho, sin difuminados */
-.image-container img {
+/* El retrato (busto) llena el alto de la tarjeta y se ven los hombros y
+   los brazos, para que los anillos bajen por los costados hasta ellos */
+.retrato {
   position: absolute;
-  top: 3%;
-  right: 1%;
-  height: 118%;
-  width: auto;
-  max-width: none;
+  top: 4%;
+  right: -3%;
+  height: 100%;
+  aspect-ratio: 760 / 734;
+}
+
+.retrato img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.arco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.arco__a1,
+.arco__a2,
+.arco__base {
+  transform-origin: 382px 384px;
+}
+.arco__a1 {
+  animation: arco-gira 7s linear infinite;
+}
+.arco__a2 {
+  animation: arco-gira 10s linear infinite reverse;
+}
+.arco__base {
+  animation: arco-late 3s ease-in-out infinite;
+}
+@keyframes arco-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes arco-late {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arco * {
+    animation: none !important;
+  }
+}
+
+/* Entre 993 y 1199px la tarjeta es más angosta: el retrato se corre a la
+   derecha para que los anillos no toquen el saludo */
+@media (min-width: 993px) and (max-width: 1199px) {
+  .retrato {
+    right: -6%;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1099px) {
+  .retrato {
+    right: -10%;
+  }
+  .text-container h1 {
+    font-size: 21px;
+  }
+  .text-container {
+    max-width: 50%;
+  }
 }
 
 /* Hasta 992px la barra de controles flota arriba a la derecha de esta tarjeta */
 @media (min-width: 641px) and (max-width: 992px) {
-  .image-container img {
-    top: 18%;
-    height: 104%;
+  .retrato {
+    top: 16%;
+    height: 90%;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 760px) {
+  .retrato {
+    right: -9%;
   }
 }
 
@@ -108,14 +257,14 @@ defineProps({
   .image-container {
     position: relative;
     width: 100%;
-    height: 290px;
-    margin-top: 12px;
+    height: 300px;
+    margin-top: 24px;
   }
-  .image-container img {
+  .retrato {
     right: 50%;
     transform: translateX(50%);
     top: 0;
-    height: 118%;
+    height: 105%;
   }
 }
 </style>
