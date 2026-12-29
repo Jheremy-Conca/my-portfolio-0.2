@@ -7,7 +7,7 @@
 
     <div class="image-container">
       <img
-        src="/retrato.webp"
+        :src="retrato"
         alt="Retrato ilustrado de Jheremy Conca"
         width="760"
         height="734"
@@ -18,7 +18,16 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import BaseCard from '../ui/BaseCard.vue'
+import { useTheme } from '../../composables/useTheme'
+
+// Polo negro sobre la tarjeta morada (modo claro) y blanco en el modo oscuro,
+// donde el negro se perdería contra el fondo
+const { mode } = useTheme()
+const retrato = computed(() =>
+  mode.value === 'dark' ? '/retrato-polo-blanco.webp' : '/retrato.webp',
+)
 
 defineProps({
   titulo: { type: String, default: '' },
@@ -62,13 +71,13 @@ defineProps({
   pointer-events: none;
 }
 
-/* El retrato (busto con los hombros completos) se apoya en el borde inferior:
-   la tarjeta lo corta por abajo, sin difuminados */
+/* El retrato (busto) se amplía para llenar la tarjeta como en un retrato de
+   perfil: la tarjeta lo corta por abajo, a la altura del pecho, sin difuminados */
 .image-container img {
   position: absolute;
-  bottom: 0;
-  right: 8%;
-  height: calc(100% - 6px);
+  top: 3%;
+  right: 1%;
+  height: 118%;
   width: auto;
   max-width: none;
 }
@@ -76,7 +85,8 @@ defineProps({
 /* Hasta 992px la barra de controles flota arriba a la derecha de esta tarjeta */
 @media (min-width: 641px) and (max-width: 992px) {
   .image-container img {
-    height: calc(100% - 60px);
+    top: 18%;
+    height: 104%;
   }
 }
 
@@ -104,7 +114,8 @@ defineProps({
   .image-container img {
     right: 50%;
     transform: translateX(50%);
-    height: 100%;
+    top: 0;
+    height: 118%;
   }
 }
 </style>
