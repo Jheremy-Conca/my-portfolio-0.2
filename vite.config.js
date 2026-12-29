@@ -31,10 +31,10 @@ function paginasDeProyecto() {
         const reemplazos = [
           [/<title>[^<]*<\/title>/, `<title>${titulo}</title>`],
           [/(<meta\s+name="description"\s+content=")[^"]*/, `$1${descripcion}`],
-          [/(<link rel="canonical" href=")[^"]*/, `$1${url}`],
-          [/(<meta property="og:type" content=")[^"]*/, '$1article'],
-          [/(<meta property="og:url" content=")[^"]*/, `$1${url}`],
-          [/(<meta property="og:title" content=")[^"]*/, `$1${titulo}`],
+          [/(<link\s+rel="canonical"\s+href=")[^"]*/, `$1${url}`],
+          [/(<meta\s+property="og:type"\s+content=")[^"]*/, '$1article'],
+          [/(<meta\s+property="og:url"\s+content=")[^"]*/, `$1${url}`],
+          [/(<meta\s+property="og:title"\s+content=")[^"]*/, `$1${titulo}`],
           [
             /(<meta\s+property="og:description"\s+content=")[^"]*/,
             `$1${descripcion}`,
