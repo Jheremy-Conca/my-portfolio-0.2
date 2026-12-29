@@ -1,18 +1,18 @@
 <template>
   <BaseCard class="about-card">
+    <div class="text-container">
+      <h1>{{ titulo }}</h1>
+      <p>{{ descripcion }}</p>
+    </div>
+
     <div class="image-container">
       <img
         src="/retrato.webp"
         alt="Retrato ilustrado de Jheremy Conca"
-        width="700"
-        height="812"
+        width="760"
+        height="734"
         fetchpriority="high"
       />
-    </div>
-
-    <div class="text-container">
-      <h1>{{ titulo }}</h1>
-      <p>{{ descripcion }}</p>
     </div>
   </BaseCard>
 </template>
@@ -62,62 +62,30 @@ defineProps({
   pointer-events: none;
 }
 
+/* El retrato (busto con los hombros completos) se apoya en el borde inferior:
+   la tarjeta lo corta por abajo, sin difuminados */
 .image-container img {
   position: absolute;
-  top: -3%;
+  bottom: 0;
   right: 8%;
-  height: 128%;
+  height: calc(100% - 6px);
   width: auto;
   max-width: none;
-  /* Se funde con el fondo por la izquierda (bajo el texto) y por abajo */
-  -webkit-mask-image:
-    linear-gradient(
-      to right,
-      transparent 0,
-      #000 22%,
-      #000 88%,
-      transparent 100%
-    ),
-    linear-gradient(to bottom, #000 70%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(
-      to right,
-      transparent 0,
-      #000 22%,
-      #000 88%,
-      transparent 100%
-    ),
-    linear-gradient(to bottom, #000 70%, transparent 100%);
-  mask-composite: intersect;
 }
 
 /* Hasta 992px la barra de controles flota arriba a la derecha de esta tarjeta */
 @media (min-width: 641px) and (max-width: 992px) {
   .image-container img {
-    top: 14%;
-    height: 104%;
+    height: calc(100% - 60px);
   }
 }
 
-/* En el celular el retrato va arriba y el saludo debajo */
+/* En el celular el saludo va arriba y el retrato abajo, apoyado en el borde */
 @media (max-width: 640px) {
   .about-card {
     flex-direction: column;
     align-items: stretch;
-    padding: 72px 22px 26px;
-  }
-  .image-container {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    margin: -10px 0 4px;
-  }
-  .image-container img {
-    top: 0;
-    right: 50%;
-    transform: translateX(50%);
-    height: 100%;
+    padding: 72px 22px 0;
   }
   .text-container {
     max-width: none;
@@ -126,6 +94,17 @@ defineProps({
   .text-container h1 {
     font-size: 22px;
     white-space: normal;
+  }
+  .image-container {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    margin-top: 12px;
+  }
+  .image-container img {
+    right: 50%;
+    transform: translateX(50%);
+    height: 100%;
   }
 }
 </style>
