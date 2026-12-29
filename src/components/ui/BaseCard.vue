@@ -68,6 +68,10 @@ const fondo = computed(() => {
 /* Tema oscuro: borde verde azulado sutil y brillo al pasar */
 :global(.theme-dark .base-card) {
   border: 1px solid rgba(94, 234, 212, 0.14);
+  /* El fondo (imágenes, GIF) queda por dentro del borde: si no, se ve a
+     través del borde semitransparente como una línea de color en el canto.
+     !important porque el fondo llega en línea y el atajo lo reinicia. */
+  background-clip: padding-box !important;
 }
 
 :global(.theme-dark .base-card.hoverable:hover) {
