@@ -9,7 +9,6 @@ const anio = new Date().getFullYear()
 <template>
   <footer class="site-footer">
     <div class="site-footer__marcas">
-      <JwLogo :size="60" :detalles="false" />
       <img
         src="/sticker.webp"
         alt=""
@@ -19,6 +18,7 @@ const anio = new Date().getFullYear()
         decoding="async"
         class="site-footer__sticker"
       />
+      <JwLogo :size="60" :detalles="false" />
     </div>
     <div class="site-footer__texto">
       <p class="site-footer__autor">
