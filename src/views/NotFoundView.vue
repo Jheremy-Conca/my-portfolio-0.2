@@ -1,6 +1,12 @@
 <template>
   <div class="not-found">
-    <JwLogo :size="150" class="not-found__logo" />
+    <img
+      src="/sticker.webp"
+      alt=""
+      width="200"
+      height="182"
+      class="not-found__sticker"
+    />
     <p class="not-found__code">404</p>
     <h1 class="not-found__title">{{ t.notFoundTitle }}</h1>
     <p class="not-found__desc">{{ t.notFoundDesc }}</p>
@@ -11,7 +17,6 @@
 </template>
 
 <script setup>
-import JwLogo from '../components/JwLogo.vue'
 import { useLocale } from '../composables/useLocale'
 
 const { t } = useLocale()
@@ -29,8 +34,28 @@ const { t } = useLocale()
   padding: 2rem;
 }
 
-.not-found__logo {
+.not-found__sticker {
+  width: 200px;
+  height: auto;
   margin-bottom: 1.25rem;
+  transform-origin: 50% 90%;
+  animation: sticker-flota 3.2s ease-in-out infinite;
+}
+
+@keyframes sticker-flota {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found__sticker {
+    animation: none;
+  }
 }
 
 .not-found__code {

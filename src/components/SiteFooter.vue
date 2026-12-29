@@ -8,7 +8,18 @@ const anio = new Date().getFullYear()
 
 <template>
   <footer class="site-footer">
-    <JwLogo :size="60" :detalles="false" />
+    <div class="site-footer__marcas">
+      <JwLogo :size="60" :detalles="false" />
+      <img
+        src="/sticker.webp"
+        alt=""
+        width="68"
+        height="62"
+        loading="lazy"
+        decoding="async"
+        class="site-footer__sticker"
+      />
+    </div>
     <div class="site-footer__texto">
       <p class="site-footer__autor">
         {{ t.footerMadeBy }} <strong>Jheremy Conca</strong>
@@ -28,6 +39,29 @@ const anio = new Date().getFullYear()
   margin: 0 auto;
   padding: 1.5rem 20px 2.5rem;
   color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer__marcas {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.site-footer__sticker {
+  width: 68px;
+  height: auto;
+  transform: rotate(-6deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.site-footer:hover .site-footer__sticker {
+  transform: rotate(6deg) scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__sticker {
+    transition: none;
+  }
 }
 
 .site-footer__texto p {
