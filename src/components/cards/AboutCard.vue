@@ -94,7 +94,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import BaseCard from '../ui/BaseCard.vue'
 import { useTheme } from '../../composables/useTheme'
 
@@ -104,6 +104,17 @@ const { mode } = useTheme()
 const retrato = computed(() =>
   mode.value === 'dark' ? '/retrato-polo-blanco.webp' : '/retrato.webp',
 )
+
+// Precarga el retrato del otro modo para que el cambio de tema sea instantáneo
+onMounted(() => {
+  const otro =
+    mode.value === 'dark' ? '/retrato.webp' : '/retrato-polo-blanco.webp'
+  const precargar = () => {
+    new Image().src = otro
+  }
+  if ('requestIdleCallback' in window) window.requestIdleCallback(precargar)
+  else setTimeout(precargar, 1500)
+})
 
 defineProps({
   titulo: { type: String, default: '' },

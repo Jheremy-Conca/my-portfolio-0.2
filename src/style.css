@@ -156,3 +156,11 @@ h4,
     filter: none;
   }
 }
+
+/* Cambio de tema (useTheme.toggleMode): sin el fundido por defecto, el modo
+   nuevo se abre en círculo encima del anterior */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
