@@ -8,24 +8,22 @@ const anio = new Date().getFullYear()
 
 <template>
   <footer class="site-footer">
-    <div class="site-footer__marcas">
-      <img
-        src="/sticker.webp"
-        alt=""
-        width="68"
-        height="62"
-        loading="lazy"
-        decoding="async"
-        class="site-footer__sticker"
-      />
-      <JwLogo :size="60" :detalles="false" />
-    </div>
+    <img
+      src="/sticker.webp"
+      alt=""
+      width="68"
+      height="62"
+      loading="lazy"
+      decoding="async"
+      class="site-footer__sticker"
+    />
     <div class="site-footer__texto">
       <p class="site-footer__autor">
         {{ t.footerMadeBy }} <strong>Jheremy Conca</strong>
       </p>
       <p class="site-footer__meta">© {{ anio }} · Lima, Perú</p>
     </div>
+    <JwLogo :size="60" :detalles="false" />
   </footer>
 </template>
 
@@ -39,12 +37,6 @@ const anio = new Date().getFullYear()
   margin: 0 auto;
   padding: 1.5rem 20px 2.5rem;
   color: rgba(255, 255, 255, 0.85);
-}
-
-.site-footer__marcas {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
 }
 
 .site-footer__sticker {
@@ -71,6 +63,21 @@ const anio = new Date().getFullYear()
 
 .site-footer__autor {
   font-size: 0.95rem;
+}
+
+.site-footer__autor strong {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .site-footer {
+    gap: 0.6rem;
+    padding-inline: 12px;
+  }
+
+  .site-footer__autor {
+    font-size: 0.85rem;
+  }
 }
 
 .site-footer__meta {
