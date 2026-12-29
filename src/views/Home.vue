@@ -1,6 +1,6 @@
 <template>
   <!-- ░░░░░ BENTO GRID ÚNICO (12 columnas) ░░░░░ -->
-  <div class="bento-grid">
+  <div ref="grilla" class="bento-grid">
     <!-- FILA 1: About (8) + Switch/IG apilados (4) -->
     <AboutCard
       class="card-about"
@@ -53,9 +53,14 @@ import SpotifyCard from '../components/cards/SpotifyCard.vue'
 import LanguageCard from '../components/cards/LanguageCard.vue'
 import CvCard from '../components/cards/CvCard.vue'
 
+import { ref } from 'vue'
 import { useLocale } from '../composables/useLocale'
+import { useRevelar } from '../composables/useRevelar'
 
 const { t } = useLocale()
+
+const grilla = ref(null)
+useRevelar(grilla)
 </script>
 
 <style scoped>

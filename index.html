@@ -297,6 +297,7 @@
           var espera = Math.max(0, 900 - (Date.now() - inicio))
           setTimeout(function () {
             splash.classList.add('sp-fuera')
+            window.dispatchEvent(new Event('splash-fuera'))
             setTimeout(function () {
               splash.remove()
             }, 500)
