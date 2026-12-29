@@ -7,10 +7,10 @@
 
     <div class="image-container">
       <img
-        src="/senku.webp"
-        alt="Senku"
+        src="/retrato.webp"
+        alt="Retrato ilustrado de Jheremy Conca"
         width="700"
-        height="906"
+        height="812"
         fetchpriority="high"
       />
     </div>
@@ -52,16 +52,56 @@ defineProps({
   align-items: center;
 }
 
+/* El retrato se apoya en el borde inferior de la tarjeta, ocupa su alto
+   y se desvanece a los lados */
 .image-container img {
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
 }
 
-@media (max-width: 768px) {
+@media (min-width: 641px) {
+  .image-container {
+    position: relative;
+    align-self: stretch;
+    margin: -30px 0;
+  }
+  .image-container img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: calc(100% - 14px);
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Hasta 992px la barra de controles flota sobre esta tarjeta: el retrato baja */
+@media (min-width: 641px) and (max-width: 992px) {
+  .image-container img {
+    height: calc(100% - 62px);
+  }
+}
+
+@media (max-width: 640px) {
   .about-card {
     flex-direction: column;
     text-align: center;
+  }
+  .image-container {
+    margin-bottom: -30px;
   }
 }
 

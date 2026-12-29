@@ -114,5 +114,5 @@ Plain functions returning refs/computed. External APIs are called directly from 
   JS, so the `paginasDeProyecto` plugin in `vite.config.js` writes `dist/projects/<slug>.html` (served by
   Cloudflare Pages at `/projects/<slug>`) with that project's title, description, URL and image. When a
   project page is added or its summary changes, update `og/paginas.mjs` and regenerate the images.
-- Assets by absolute path (e.g. `/senku.webp`, `/x.png`) resolve from `public/`;
+- Assets by absolute path (e.g. `/retrato.webp`, `/x.png`) resolve from `public/`;
   assets `import`ed in script resolve from `src/assets/` through Vite.
