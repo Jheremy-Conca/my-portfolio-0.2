@@ -1,5 +1,5 @@
 // Genera las imágenes de vista previa (1200x630) para redes:
-// public/og-image.jpg (inicio) y public/og/<slug>.jpg (cada proyecto).
+// public/og-inicio.jpg (inicio) y public/og/<slug>.jpg (cada proyecto).
 // Uso: node og/generar-og.mjs (necesita Playwright con Chromium instalado).
 import { mkdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -36,18 +36,24 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: Inter, sans-
 `
 
 const inicio = `<style>${estilos}
-.caja { padding: 84px 90px; height: 100%; display: flex; flex-direction: column; }
-h1 { font-family: Grotesk; font-size: 116px; font-weight: 700; letter-spacing: -.02em; margin: 18px 0 22px; }
-p { font-size: 30px; color: rgba(255,255,255,.75); line-height: 1.45; max-width: 900px; }
-.pie { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+.caja { position: relative; padding: 78px 0 64px 80px; height: 100%; display: flex; flex-direction: column; }
+.texto { position: relative; z-index: 1; max-width: 640px; display: flex; flex-direction: column; height: 100%; }
+h1 { font-family: Grotesk; font-size: 96px; line-height: 1; font-weight: 700; letter-spacing: -.02em; margin: 20px 0 22px; }
+p { font-size: 28px; color: rgba(255,255,255,.78); line-height: 1.45; }
+.pie { margin-top: auto; }
+.chips { margin-bottom: 20px; }
+.retrato { position: absolute; right: 10px; bottom: 0; height: 600px; }
 </style>
 <div class="caja">
-  <div class="marca">Desarrollador full stack · Lima, Perú</div>
-  <h1>Jheremy Conca</h1>
-  <p>Aplicaciones de principio a fin que resuelven problemas de negocios reales.</p>
-  <div class="pie">
-    <div class="chips">${['NestJS', 'Nuxt', 'TypeScript', 'Supabase'].map((c) => `<span class="chip">${c}</span>`).join('')}</div>
-    <span class="dominio">jheremydev.pages.dev</span>
+  <img class="retrato" src="${comoDato('public/retrato-polo-blanco.webp')}" alt="" />
+  <div class="texto">
+    <div class="marca">Desarrollador full stack · Lima, Perú</div>
+    <h1>Jheremy Conca</h1>
+    <p>Aplicaciones de principio a fin que resuelven problemas de negocios reales.</p>
+    <div class="pie">
+      <div class="chips">${['NestJS', 'Nuxt', 'TypeScript', 'Supabase'].map((c) => `<span class="chip">${c}</span>`).join('')}</div>
+      <span class="dominio">jheremydev.pages.dev</span>
+    </div>
   </div>
 </div>`
 
@@ -96,6 +102,6 @@ const sacar = async (html, salida) => {
   await page.evaluate(() => globalThis.document.fonts.ready)
   await page.screenshot({ path: raiz + salida, type: 'jpeg', quality: 88 })
 }
-await sacar(inicio, 'public/og-image.jpg')
+await sacar(inicio, 'public/og-inicio.jpg')
 for (const p of paginas) await sacar(proyecto(p), `public/og/${p.slug}.jpg`)
 await browser.close()

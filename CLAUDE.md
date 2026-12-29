@@ -108,7 +108,7 @@ Plain functions returning refs/computed. External APIs are called directly from 
   the registry tarball for the version reka-ui otherwise resolves (3.17.9) currently 404s.
   Remove it once upstream is fixed.
 - `package.json` `name` is `jheremyxv`.
-- Social previews (1200×630): `public/og-image.jpg` for the site and `public/og/<slug>.jpg` for each
+- Social previews (1200×630): `public/og-inicio.jpg` for the site and `public/og/<slug>.jpg` for each
   project page, generated with `node og/generar-og.mjs` from `og/paginas.mjs`. `index.html` references
   them with absolute `https://jheremydev.pages.dev/` URLs, as Open Graph requires. Social bots don't run
   JS, so the `paginasDeProyecto` plugin in `vite.config.js` writes `dist/projects/<slug>.html` (served by
