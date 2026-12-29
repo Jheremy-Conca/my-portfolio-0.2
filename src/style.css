@@ -135,13 +135,28 @@ h4,
 /* Animación de entrada de las tarjetas (composables/useRevelar.js).
    fill-mode backwards: al terminar no deja transform fijo y el hover sigue
    funcionando. */
-.por-revelar {
+.por-revelar:not(:first-child) {
   opacity: 0;
 }
 
 .revelado {
   animation: revelar 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--retraso, 0ms)
     backwards;
+}
+
+/* La primera tarjeta (el saludo con el retrato) no parte invisible: así el
+   navegador la pinta de inmediato y la carga se siente más rápida */
+.revelado:first-child {
+  animation-name: revelar-sin-fundido;
+}
+
+@keyframes revelar-sin-fundido {
+  from {
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    transform: none;
+  }
 }
 
 @keyframes revelar {
