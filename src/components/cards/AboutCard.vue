@@ -7,8 +7,9 @@
 
     <div class="image-container">
       <div class="retrato">
-        <!-- Anillos del avatar JW alrededor de la cabeza: giran detrás del
-             retrato, así que la parte de abajo se esconde tras los hombros -->
+        <!-- Anillos en estilo rubber hose, como la caricatura: colores planos
+             con contorno negro grueso y un giro a saltos, como dibujo animado
+             antiguo. Alrededor, destellos que titilan. -->
         <svg
           class="arco"
           viewBox="0 0 760 734"
@@ -16,70 +17,81 @@
           focusable="false"
         >
           <defs>
-            <linearGradient id="about-g1" x1="0" y1="0" x2="1" y2="1">
-              <stop class="g1-a" offset="0" />
-              <stop class="g1-b" offset="1" />
-            </linearGradient>
-            <linearGradient id="about-g2" x1="1" y1="0" x2="0" y2="1">
-              <stop class="g2-a" offset="0" />
-              <stop class="g2-b" offset="1" />
-            </linearGradient>
-            <!-- Los anillos giran y se esconden al bajar a los hombros -->
-            <linearGradient id="about-mitad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff" />
-              <stop offset="0.93" stop-color="#fff" />
-              <stop offset="1" stop-color="#fff" stop-opacity="0" />
-            </linearGradient>
-            <mask
-              id="about-mascara"
-              maskUnits="userSpaceOnUse"
-              x="-20"
-              y="-40"
-              width="800"
-              height="900"
-            >
-              <rect
-                x="-20"
-                y="-40"
-                width="800"
-                height="900"
-                fill="url(#about-mitad)"
-              />
-            </mask>
+            <path
+              id="about-destello"
+              d="M0-24C4-5 5-4 24 0 5 4 4 5 0 24-4 5-5 4-24 0-5-4-4-5 0-24Z"
+            />
           </defs>
-          <g mask="url(#about-mascara)">
+          <!-- Anillo de fondo: banda crema con contorno, como el borde del sticker -->
+          <circle
+            class="arco__contorno"
+            cx="382"
+            cy="384"
+            r="356"
+            stroke-width="30"
+          />
+          <circle
+            class="arco__base"
+            cx="382"
+            cy="384"
+            r="356"
+            stroke-width="16"
+          />
+          <g class="arco__a1">
             <circle
-              class="arco__base"
+              class="arco__contorno"
               cx="382"
               cy="384"
-              r="378"
-              fill="none"
-              stroke="var(--anillo-base)"
-              stroke-width="18"
+              r="356"
+              stroke-width="34"
+              stroke-dasharray="700 1537"
             />
             <circle
-              class="arco__a1"
-              cx="382"
-              cy="384"
-              r="378"
-              fill="none"
-              stroke="url(#about-g1)"
-              stroke-width="15"
-              stroke-linecap="round"
-              stroke-dasharray="770 1605"
-            />
-            <circle
-              class="arco__a2"
               cx="382"
               cy="384"
               r="356"
               fill="none"
-              stroke="url(#about-g2)"
-              stroke-width="11"
+              stroke="var(--anillo-1)"
+              stroke-width="20"
               stroke-linecap="round"
-              stroke-dasharray="490 880 270 597"
+              stroke-dasharray="700 1537"
             />
           </g>
+          <g class="arco__a2">
+            <circle
+              class="arco__contorno"
+              cx="382"
+              cy="384"
+              r="318"
+              stroke-width="26"
+              stroke-dasharray="430 830 240 498"
+            />
+            <circle
+              cx="382"
+              cy="384"
+              r="318"
+              fill="none"
+              stroke="var(--anillo-2)"
+              stroke-width="13"
+              stroke-linecap="round"
+              stroke-dasharray="430 830 240 498"
+            />
+          </g>
+          <use
+            href="#about-destello"
+            class="destello d1"
+            transform="translate(70 120)"
+          />
+          <use
+            href="#about-destello"
+            class="destello d2"
+            transform="translate(705 170) scale(.7)"
+          />
+          <use
+            href="#about-destello"
+            class="destello d3"
+            transform="translate(40 470) scale(.55)"
+          />
         </svg>
         <img
           class="sticker"
@@ -174,61 +186,72 @@ defineProps({
   overflow: visible;
 }
 
-/* Colores de los anillos según el modo: los del avatar JW (naranja, morado
-   y celeste) en claro, menta y turquesa sobre el verde oscuro en oscuro */
+/* Colores de los anillos según el modo: naranja y morado planos en claro,
+   menta y turquesa en oscuro. El contorno es negro como el de la caricatura */
 .arco {
-  --anillo-base: #7c3aed;
-  --g1-a: #ffd75e;
-  --g1-b: #f97316;
-  --g2-a: #7c3aed;
-  --g2-b: #22d3ee;
+  --anillo-crema: #fff6e5;
+  --anillo-1: #f97316;
+  --anillo-2: #a855f7;
+  --contorno: #140b1e;
 }
 :global(.theme-dark .arco) {
-  --anillo-base: #10b981;
-  --g1-a: #a7f3d0;
-  --g1-b: #34d399;
-  --g2-a: #14b8a6;
-  --g2-b: #22d3ee;
+  --anillo-crema: #e8fff6;
+  --anillo-1: #34d399;
+  --anillo-2: #22d3ee;
+  --contorno: #000;
 }
-.g1-a {
-  stop-color: var(--g1-a);
+
+.arco__contorno {
+  fill: none;
+  stroke: var(--contorno);
+  stroke-linecap: round;
 }
-.g1-b {
-  stop-color: var(--g1-b);
-}
-.g2-a {
-  stop-color: var(--g2-a);
-}
-.g2-b {
-  stop-color: var(--g2-b);
+.arco__base {
+  fill: none;
+  stroke: var(--anillo-crema);
 }
 
 .arco__a1,
-.arco__a2,
-.arco__base {
+.arco__a2 {
   transform-origin: 382px 384px;
 }
+/* steps(): el giro va a saltos, como los cuadros de un dibujo animado */
 .arco__a1 {
-  animation: arco-gira 7s linear infinite;
+  animation: arco-gira 8s steps(48) infinite;
 }
 .arco__a2 {
-  animation: arco-gira 10s linear infinite reverse;
-}
-.arco__base {
-  animation: arco-late 3s ease-in-out infinite;
+  animation: arco-gira 11s steps(66) infinite reverse;
 }
 @keyframes arco-gira {
   to {
     transform: rotate(360deg);
   }
 }
-@keyframes arco-late {
+
+.destello {
+  fill: var(--anillo-crema);
+  stroke: var(--contorno);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: destello 2.4s steps(4) infinite;
+}
+.d2 {
+  animation-delay: -0.8s;
+}
+.d3 {
+  animation-delay: -1.6s;
+}
+@keyframes destello {
   0%,
   100% {
-    opacity: 0.25;
+    scale: 1;
+    rotate: 0deg;
   }
   50% {
-    opacity: 0.55;
+    scale: 0.6;
+    rotate: 20deg;
   }
 }
 @media (prefers-reduced-motion: reduce) {
