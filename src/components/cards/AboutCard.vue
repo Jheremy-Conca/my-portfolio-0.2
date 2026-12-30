@@ -82,10 +82,11 @@
           </g>
         </svg>
         <img
-          :src="retrato"
-          alt="Retrato ilustrado de Jheremy Conca"
-          width="760"
-          height="734"
+          class="sticker"
+          src="/avatar-sticker.webp"
+          alt="Jheremy Conca en versión caricatura"
+          width="720"
+          height="656"
           fetchpriority="high"
         />
       </div>
@@ -94,27 +95,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue'
 import BaseCard from '../ui/BaseCard.vue'
-import { useTheme } from '../../composables/useTheme'
-
-// Polo negro sobre la tarjeta morada (modo claro) y blanco en el modo oscuro,
-// donde el negro se perdería contra el fondo
-const { mode } = useTheme()
-const retrato = computed(() =>
-  mode.value === 'dark' ? '/retrato-polo-blanco.webp' : '/retrato.webp',
-)
-
-// Precarga el retrato del otro modo para que el cambio de tema sea instantáneo
-onMounted(() => {
-  const otro =
-    mode.value === 'dark' ? '/retrato.webp' : '/retrato-polo-blanco.webp'
-  const precargar = () => {
-    new Image().src = otro
-  }
-  if ('requestIdleCallback' in window) window.requestIdleCallback(precargar)
-  else setTimeout(precargar, 1500)
-})
 
 defineProps({
   titulo: { type: String, default: '' },
@@ -168,10 +149,21 @@ defineProps({
   aspect-ratio: 760 / 734;
 }
 
-.retrato img {
-  position: relative;
-  width: 100%;
-  height: 100%;
+/* La caricatura va centrada dentro de los anillos y flota un poco */
+.retrato .sticker {
+  position: absolute;
+  left: 50.3%;
+  top: 52.3%;
+  width: 74%;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+  animation: sticker-flota 4s ease-in-out infinite;
+}
+@keyframes sticker-flota {
+  50% {
+    transform: translate(-50%, calc(-50% - 10px)) rotate(3deg);
+  }
 }
 
 .arco {
@@ -240,7 +232,8 @@ defineProps({
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .arco * {
+  .arco *,
+  .retrato .sticker {
     animation: none !important;
   }
 }

@@ -86,15 +86,13 @@
         if (localStorage.getItem('portfolio-mode') === 'dark')
           document.documentElement.classList.add('theme-dark')
       } catch (e) {}
-      // Precarga el retrato del modo actual (es lo más grande del inicio)
+      // Precarga la caricatura del saludo (es lo más grande del inicio)
       if (location.pathname === '/') {
         var pre = document.createElement('link')
         pre.rel = 'preload'
         pre.as = 'image'
         pre.setAttribute('fetchpriority', 'high')
-        pre.href = document.documentElement.classList.contains('theme-dark')
-          ? '/retrato-polo-blanco.webp'
-          : '/retrato.webp'
+        pre.href = '/avatar-sticker.webp'
         document.head.appendChild(pre)
       }
     </script>
