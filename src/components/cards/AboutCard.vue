@@ -217,10 +217,10 @@ defineProps({
 }
 /* steps(): el giro va a saltos, como los cuadros de un dibujo animado */
 .arco__a1 {
-  animation: arco-gira 8s steps(48) infinite;
+  animation: arco-gira 4s steps(48) infinite;
 }
 .arco__a2 {
-  animation: arco-gira 11s steps(66) infinite reverse;
+  animation: arco-gira 5.5s steps(66) infinite reverse;
 }
 @keyframes arco-gira {
   to {
